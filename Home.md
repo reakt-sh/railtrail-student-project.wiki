@@ -1,0 +1,1 @@
+Currently only an unstructured collection of pages:
