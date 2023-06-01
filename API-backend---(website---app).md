@@ -159,9 +159,9 @@ Responsebody:
 {
     vehicleId?: number // Vehicle id of the user (in case change was detected?)
     vehiclesNearUser: Vehicle[] // Vehicles that should be marked on the map
-    distanceTraveled?: number // Usage stat in the top of the app
-    distanceToNextCrossing: number
-    distanceToNextVehicle: number
+    distanceTraveled?: number // Usage stat in the top of the app (in meters)
+    distanceToNextCrossing: number // in meters
+    distanceToNextVehicle: number // in meters
     passingPosition?: Position // Only set if needed
 }
 ~~~
