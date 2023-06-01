@@ -80,7 +80,7 @@ and POIType
 Description: List of tracks
 
 Responsebody: 
-~~typescript
+~~~typescript
 [
 {
     id: number,
