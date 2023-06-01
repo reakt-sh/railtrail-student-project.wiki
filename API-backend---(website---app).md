@@ -2,14 +2,14 @@
 The syntax for the Requestbody and Responsebody will be a mixture of Typescript and JSON. That means a valid example for {hello?: string} would be {hello: "hello"} and also {}
 ## Login
 ### POST /api/login
-Requestbody: 
+**Requestbody:** 
 ~~~typescript
 {
 username: string,
 password: string
 }
 ~~~
-Responsebody: 
+**Responsebody:** 
 ~~~typescript
 {
 token: string
@@ -20,16 +20,16 @@ if login with the user data was successful
 On error: 401
 
 ### POST /api/login/signup
-Description: Currently a workaround to get a token while DB is not running. This will be deleted later.
+**Description:** Currently a workaround to get a token while DB is not running. This will be deleted later.
 
-Requestbody: 
+**Requestbody:** 
 ~~~typescript
 {
 username: string, 
 password: string
 }
 ~~~
-Responsebody: 
+**Responsebody:** 
 ~~~typescript
 {
 token: string
@@ -41,9 +41,9 @@ On error: 400
 
 ## Init
 ### GET /api/init/track/:trackId
-Description: Init data for a specific track. Only for authenticated users.
+**Description:** Init data for a specific track. Only for authenticated users.
 
-Responsebody: 
+**Responsebody:** 
 ~~~typescript
 {
     trackId: number
@@ -77,9 +77,9 @@ and POIType
 ~~~
 
 ### GET /api/init/tracks
-Description: List of tracks
+**Description:** List of tracks
 
-Responsebody: 
+**Responsebody:** 
 ~~~typescript
 [
 {
@@ -89,9 +89,9 @@ Responsebody:
 ]
 ~~~
 ### PUT /api/init
-Description: Get track inforamtion for specific position
+**Description:** Get track inforamtion for specific position
 
-Requestbody: 
+**Requestbody: **
 ~~~typescript
 {
     pos: Position
@@ -104,7 +104,7 @@ with Position
     lng: number
 }
 ~~~
-Responsebody: 
+**Responsebody:** 
 ~~~typescript
 {
     trackId: number
@@ -127,9 +127,9 @@ and PointOfInterest
 
 ## Vehicles
 ### GET /api/vehicles/:trackId
-Description: List the vehicles with their position on the track
+**Description:** List the vehicles with their position on the track
 
-Responsebody:
+**Responsebody:**
 ~~~typescript
 [
 {
@@ -142,9 +142,9 @@ Responsebody:
 ~~~
 
 ### PUT /api/vehicles
-Description: Shares position of app with the server and requests information about close vehicles.
+**Description:** Shares position of app with the server and requests information about close vehicles.
 
-Requestbody:
+**Requestbody:**
 ~~~typescript
 {
     vehicleId?: number
@@ -154,7 +154,7 @@ Requestbody:
     direction?: number
 }
 ~~~
-Responsebody:
+**Responsebody:**
 ~~~typescript
 {
     vehicleId?: number // Vehicle id of the user (in case change was detected?)
@@ -165,3 +165,45 @@ Responsebody:
     passingPosition?: Position // Only set if needed
 }
 ~~~
+
+## User management for website
+This still needs to be implemented but this is a first concept. 
+
+### GET /users
+**Description**:  Used to display a list of all the available users 
+
+**Responsebody:** 
+~~~typescript
+[
+{
+id: number,
+username: string
+},...
+]
+~~~
+
+### POST /users
+**Description:** Used to add a user with a fixed password that later needs to be changed. Only for logged in users.
+
+**Requestbody:**
+~~~typescript
+{
+username: string,
+password: string
+}
+~~~
+
+
+### PUT /users/:userId
+**Description:** Used to change the own password. Only for logged in users.
+
+**Requestbody:**
+~~~typescript
+{
+oldPassword: string,
+newPassword: string
+}
+~~~
+
+### DELETE /users/:userId
+**Description:** Used to delete user with `userId`. Only for logged in users.
