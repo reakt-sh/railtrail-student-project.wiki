@@ -90,7 +90,7 @@ and POIType
 ### PUT /api/init
 **Description:** Get track inforamtion for specific position
 
-**Requestbody: **
+**Requestbody:**
 ~~~typescript
 {
     pos: Position
