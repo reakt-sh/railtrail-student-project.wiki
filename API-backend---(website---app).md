@@ -40,7 +40,7 @@ if username is "liam"
 On error: 400
 
 ## Init
-### GET /api/init/track/:trackId
+### GET /api/init/app/track/:trackId
 **Description:** Init data for a specific track. 
 
 **Responsebody:** 
@@ -75,7 +75,7 @@ and POIType
 }
 ~~~
 
-### GET /api/init/tracks
+### GET /api/init/app/tracks
 **Description:** List of tracks
 
 **Responsebody:** 
@@ -87,7 +87,7 @@ and POIType
 },...
 ]
 ~~~
-### PUT /api/init
+### PUT /api/init/app
 **Description:** Get track inforamtion for specific position
 
 **Requestbody:**
@@ -151,7 +151,7 @@ and PointOfInterest
 ~~~
 
 ## Vehicles
-### GET /api/vehicles/:trackId
+### GET /api/vehicles/app/:trackId
 **Description:** List the vehicles with their position on the track
 
 **Responsebody:**
@@ -167,7 +167,7 @@ and PointOfInterest
 ]
 ~~~
 
-### PUT /api/vehicles/internalposition
+### PUT /api/vehicles/app/internalposition
 **Description:** Shares position of app with the server and requests information about close vehicles.
 
 **Requestbody:**
@@ -186,7 +186,7 @@ and PointOfInterest
 }
 ~~~
 
-### PUT /api/vehicles/externalposition
+### PUT /api/vehicles/app/externalposition
 **Description:** Shares no position of app with the server and requests information about close vehicles and own location
 
 **Requestbody:**
