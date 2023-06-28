@@ -169,22 +169,6 @@ and PointOfInterest
 }
 ~~~
 
-### GET /api/vehicles/app/:trackId
-**Description:** List the vehicles with their position on the track
-
-**Responsebody:**
-~~~typescript
-[
-{
-    id: number; // A vehicle id 
-    pos: Position; // The last known position
-    percentagePosition: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-    headingTowardsUser: boolean; // Is the other vehicle heading towards the user?
-}
-,...
-]
-~~~
-
 ### PUT /api/vehicles/app/internalposition
 **Description:** Shares position of app with the server and requests information about close vehicles.
 
@@ -269,40 +253,21 @@ Delete a specific poi.
 
 ## Track upload
 
-### GET /api/trackupload/website
-
-**Description:**
-Prepare for uploading a geojson.
-
-**Requestbody:**
-~~~typescript
-{
-    trackName: string;  // E.g. Malente-Lütjenburg
-}
-~~~
-
-**Response:**
-~~~typescript
-{
-    uploadId: number;   // A unique id for uploading a geojson
-}
-~~~
-
 ### POST /api/trackupload/website/:uploadId
 
 **Description:**
 Upload the data.
 
-**Responsebody:**
+**Requestbody:**
 ~~~typescript
  {
-    uploadId: number;   
+    start: string,
+    end: string,
     path: GeoJSON.GeoJSON; // The track as a geojson
 }
 ~~~
 
 ## User management for website
-This still needs to be implemented but this is a first concept. 
 
 ### GET /api/users/website
 **Description**:  Used to display a list of all the available users 
