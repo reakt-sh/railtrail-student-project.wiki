@@ -155,17 +155,20 @@ and PointOfInterest
 **Description**: Get database uid for the app
 
 **Requestbody:**
-~~~~typescript
+~~~typescript
 {
     vehicleName: string
 }
 ~~~
+
 **Responsebody:**
-~~~~typescript
+
+~~~typescript
 {
     vehicleId: number
 }
 ~~~
+
 ### GET /api/vehicles/app/:trackId
 **Description:** List the vehicles with their position on the track
 
