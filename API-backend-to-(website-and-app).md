@@ -253,7 +253,7 @@ Delete a specific poi.
 
 ## Track upload
 
-### POST /api/trackupload/website/:uploadId
+### POST /api/trackupload/website
 
 **Description:**
 Upload the data.
