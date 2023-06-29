@@ -260,10 +260,10 @@ Upload the data.
 
 **Requestbody:**
 ~~~typescript
- {
-    start: string,
-    end: string,
-    path: GeoJSON.GeoJSON; // The track as a geojson
+{
+    start: string, //e.g. Malente
+    end: string, // e.g. Lütjenburg
+    path: FeatureCollection<Point, GeoJsonProperties>; // The track as a geojson
 }
 ~~~
 
