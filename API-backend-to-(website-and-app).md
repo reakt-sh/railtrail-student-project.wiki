@@ -226,7 +226,7 @@ Get information about all vehicles on specific track.
 ]
 ~~~
 
-### GET /api/vehicles/website/:trackId
+### GET /api/vehicles/website/crudlist/:trackId
 
 **Description:**
 
