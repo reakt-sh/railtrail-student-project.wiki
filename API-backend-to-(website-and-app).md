@@ -226,6 +226,96 @@ Get information about all vehicles on specific track.
 ]
 ~~~
 
+### GET /api/vehicles/website/:trackId
+
+**Description:**
+
+Used to get a list of all vehicles that are currently registered at a certain track.
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+    uid: number, // Uid of the vehicle
+    name: string, // String name of the vehicle, perhaps something like "Draisine 1"
+    physicalName: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
+    typeId: number, // The id of the type
+    trackerId: string // A unique id to identify the tracker belonging to that vehicle
+}
+,...
+]
+
+~~~
+
+### POST /api/vehicles/website/:trackId
+
+**Description:**
+
+Update or create a vehicle.
+
+**Requestbody:**
+
+~~~typescript
+{
+    uid?: number, // Null, if creating vehicle, some other value otherwise
+    name: string, // String name of the vehicle, perhaps something like "Draisine 1"
+    physicalName: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
+    typeId: number, // The id of the type
+    trackerId?: string // A unique id to identify the tracker belonging to that vehicle
+}
+~~~
+
+### DELETE /api/vehicletype/website/:vehicleId
+
+**Description:**
+
+Delete a vehicle with a certain uid.
+
+## VehicleType
+
+### GET /api/vehicletype/website
+
+**Description:**
+
+Used to get a list of all vehicle types that are currently registered.
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+        uid: number, // A unique id of a vehicle type
+        name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+        description?: string // Perhaps a description of the type of vehicle, that is falls into this category
+    }
+,...
+]
+
+~~~
+
+### POST /api/vehicletype/website
+
+**Description:**
+
+Update or create a vehicle type.
+
+**Requestbody:**
+
+~~~typescript
+{
+    uid?: number, // Null, if creating vehicle type, some other value otherwise
+    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string // Perhaps a description of the type of vehicle, that is falls into this category
+}
+~~~
+
+### DELETE /api/vehicletype/website/:typeId
+
+**Description:**
+
+Delete a vehicle type with a certain uid.
+
 ## Points of interest
 
 ### POST /api/poi/website
