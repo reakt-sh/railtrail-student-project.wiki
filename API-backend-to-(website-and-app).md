@@ -169,7 +169,7 @@ and PointOfInterest
 }
 ~~~
 
-### PUT /api/vehicles/app/internalposition
+### PUT /api/vehicles/app
 **Description:** Shares position of app with the server and requests information about close vehicles.
 
 **Requestbody:**
@@ -177,24 +177,6 @@ and PointOfInterest
 {
     vehicleId: number; // vehicle id of user
     pos: Position; // the current position of user
-}
-~~~
-**Responsebody:**
-~~~typescript
-{
-    vehiclesNearUser: Vehicle[]; // Vehicles that should be marked on the map
-    percentagePositionOnTrack: number; // Percentage (0-100) e.g. 0% Malente; 100% Lütjenburg
-    passingPosition?: Position; // Only set if needed, this would be a position to stop to wait for other vehicles to pass by
-}
-~~~
-
-### PUT /api/vehicles/app/externalposition
-**Description:** Shares no position of app with the server and requests information about close vehicles and own location
-
-**Requestbody:**
-~~~typescript
-{
-    vehicleId: number; // vehicle id of user
 }
 ~~~
 **Responsebody:**
