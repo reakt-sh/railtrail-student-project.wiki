@@ -266,7 +266,7 @@ Update or create a vehicle.
 }
 ~~~
 
-### DELETE /api/vehicletype/website/:vehicleId
+### DELETE /api/vehicles/website/:vehicleId
 
 **Description:**
 
