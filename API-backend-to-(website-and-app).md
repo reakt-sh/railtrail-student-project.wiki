@@ -151,13 +151,14 @@ and PointOfInterest
 ~~~
 
 ## Vehicles
-### GET /api/vehicles/app/getId/:trackId
+### POST /api/vehicles/app/getId
 **Description**: Get database uid for the app
 
 **Requestbody:**
 ~~~typescript
 {
     vehicleName: string
+    trackId: number
 }
 ~~~
 
