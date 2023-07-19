@@ -186,6 +186,7 @@ and PointOfInterest
     heading: number; // Heading of the vehicle between 0 and 359
     vehiclesNearUser: Vehicle[]; // Vehicles that should be marked on the map
     percentagePositionOnTrack: number; // Percentage (0-100) e.g. 0% Malente; 100% Lütjenburg
+    speed: number // Speed in km/h
     passingPosition?: Position; // Only set if needed
 }
 ~~~
