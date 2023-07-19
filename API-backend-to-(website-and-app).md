@@ -238,12 +238,14 @@ Update or create a vehicle.
 
 **Requestbody:**
 
+~~~typescript
 {
     uid?: number, // Uid of the vehicle
     name: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
     typeId: number, // The id of the type
     trackerIds?: string[] // A unique id to identify the tracker belonging to that vehicle
 }
+~~~
 
 ### DELETE /api/vehicles/website/:vehicleId
 
