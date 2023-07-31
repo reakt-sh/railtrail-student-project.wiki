@@ -1,0 +1,7 @@
+# Computation of vehicle positions
+
+The computation for positions of vehicles is done on the service layer and can be found in the vehicle service. It predicts a position for a given vehicle (and not for an app user, which uses a vehicle!) for the current time by considering the last known positions of the vehicle. Those positions can be obtained from the vehicle logs (see [database model](./Database-model)), but need to be distinguished between positions from app instances (currently a lot more frequent, but maybe less reliable) and our trackers. Also if an app requests the vehicle position, its own position maybe got sent with the request and would influence the computation.
+
+For the actual computation the last known positions of all trackers (not app positions, can be distinguished in the database) for a specific vehicle will be considered as well as the last three positions sent by app instances (also for this specific vehicle). For each of those positions the current position will be predicted by using the original speed and heading to determine the traveled track kilometers. Thus the predicted position is calculated by projecting the original position on the track and adding the traveled distance, so the new position will also be on the track to take the pathway of the track into account. Outliers will not be detected at this stage as this is done while computing the overall position (see below).
+
+NOT FINISHED, TODO
