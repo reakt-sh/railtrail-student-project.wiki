@@ -46,6 +46,7 @@ Represents the type of a POI. Multiple POIs can have the same type but each POI 
 | --- | --- | --- |
 | uid | integer | global unique identifier  |
 | name| string | unique name for the type. Example would be: Lesser Level Crossing, Picnic Place |
+| icon| string | unique icon name for visualization for the frontend |
 | description | Optional[string] | textual description to further describe the POIType |
 
 **Relations**
@@ -99,6 +100,7 @@ A type further describing a vehicle. Examples would be `trolley` or `train`.
 | --- | --- | --- |
 | uid | integer | global unique identifier  |
 | name | string | unique name for the type of vehicle |
+| icon| string | unique icon name for visualization for the frontend |
 | description | Optional[string] | textual description for further information about the point of interest |
 
 **Relations**
