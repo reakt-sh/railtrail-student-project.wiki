@@ -2,6 +2,12 @@
 
 This describes a local, lightweight deployment to work with.
 
+## Prerequisites
+
+NodeJS version 18.16.0
+python3
+docker-compose
+
 ## Database
 
 ~~~
@@ -20,6 +26,7 @@ Rename `.env.example` to `.env`
 
 ~~~
 cd Railtrail/Server
+npm i
 npx prisma generate
 npx prisma db push
 npm run generate-guards       # Currently not used
