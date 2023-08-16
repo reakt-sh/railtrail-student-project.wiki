@@ -4,11 +4,9 @@ This describes a local, lightweight deployment to work with.
 
 ## Prerequisites
 
-NodeJS version 18.16.0
-
-python3
-
-docker-compose
+- NodeJS version 18.16.0
+- python3
+- docker-compose
 
 ## Database
 
