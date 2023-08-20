@@ -1,164 +1,17 @@
 # Introduction
+
 The syntax for the Requestbody and Responsebody will be a mixture of Typescript and JSON. That means a valid example for {hello?: string} would be {hello: "hello"} and also {}
+
 ## Login
-### POST /api/login/website
-**Requestbody:** 
+
+### POST /api/login
+
+**Requestbody:**
+
 ~~~typescript
 {
     username: string; // The username that was entered into the login-form
     password: string; // The password that was entered into the login-form
-}
-~~~
-**Responsebody:** 
-~~~typescript
-{
-    token: string;    // A jwt session token
-}
-~~~ 
-if login with the user data was successful
-
-On error: 401
-
-### POST /api/login/signup
-**Description:** Currently a workaround to get a token while DB is not running. This will be deleted later.
-
-**Requestbody:** 
-~~~typescript
-{
-    username: string, 
-    password: string
-}
-~~~
-**Responsebody:** 
-~~~typescript
-{
-    token: string
-}
-~~~
-if username is "liam"
-
-On error: 400
-
-## Init
-### GET /api/init/app/track/:trackId
-**Description:** Init data for a specific track. 
-
-**Responsebody:** 
-~~~typescript
-{
-    trackId: number; // Positive integer to uniquely identify track
-    trackName: string; // E.g. "Malente-Lütjenburg"
-    trackPath?: GeoJSON.GeoJSON;
-    trackLength: number, // Total length of the track in meters
-    pointsOfInterest: PointOfInterest[];
-}
-~~~
-with PointOfInterest
-~~~ typescript
-{
-    type: POIType;
-    name?: string;
-    pos: Position; // A gps position of the poi
-    percentagePosition: number;  // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-    isTurningPoint: boolean; // Can a vehicle be turned at this poi?
-}
-
-~~~
-and POIType
-~~~typescript
-{
-    None,
-    LevelCrossing,
-    LesserLevelCrossing,
-    Picnic,
-    TrackEnd,
-}
-~~~
-
-### GET /api/init/app/tracks
-**Description:** List of tracks
-
-**Responsebody:** 
-~~~typescript
-[
-{
-    id: number,
-    name: string // human readable name
-},...
-]
-~~~
-### PUT /api/init/app
-**Description:** Get track inforamtion for specific position
-
-**Requestbody:**
-~~~typescript
-{
-    pos: Position
-}
-~~~
-with Position
-~~~typescript
-{
-    lat: number
-    lng: number
-}
-~~~
-**Responsebody:** 
-~~~typescript
-{
-    trackId: number; // Positive integer to uniquely identify track
-    trackName: string; // E.g. "Malente-Lütjenburg"
-    trackPath?: GeoJSON.GeoJSON;
-    trackLength: number, // Total length of the track in meters
-    pointsOfInterest: PointOfInterest[];
-}
-~~~
-and PointOfInterest
-~~~typescript
-{
-    type: POIType;
-    name?: string;
-    pos: Position; // A gps position of the poi
-    percentagePosition: number;  // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-    isTurningPoint: boolean; // Can a vehicle be turned at this poi?
-}
-~~~
-
-### GET /api/init/website
-
-**Description:** List of tracks
-
-**Responsebody:** 
-~~~typescript
-[
-{
-    id: number,
-    name: string // human readable name
-},...
-]
-~~~
-
-### GET /api/init/website/:trackId
-
-**Description:** Get information for specific track.
-
-**Responsebody:** 
-~~~typescript
-{
-    trackPath: GeoJSON.GeoJSON;   // A geojson containing the tracks points.
-    pointsOfInterest: PointOfInterest[];
-}
-~~~
-
-## Vehicles
-### POST /api/vehicles/app/getId
-**Description**: Get database uid for the app
-
-**Requestbody:**
-~~~typescript
-{
-    vehicleName: string
-    trackId: number
 }
 ~~~
 
@@ -166,14 +19,47 @@ and PointOfInterest
 
 ~~~typescript
 {
-    vehicleId: number
+    token: string;    // A jwt session token
 }
 ~~~
 
-### PUT /api/vehicles/app
+if login with the user data was successful
+
+On error: 401
+
+### POST /api/signup
+
+**Description:** Currently a workaround to get a token while DB is not running. This will be deleted later.
+
+**Requestbody:**
+
+~~~typescript
+{
+    username: string, 
+    password: string
+}
+~~~
+
+**Responsebody:**
+
+~~~typescript
+{
+    token: string
+}
+~~~
+
+if username is not there yet.
+
+On error: 400
+
+## Vehicle
+
+### PUT /api/app/vehicle
+
 **Description:** Shares position of app with the server and requests information about close vehicles.
 
 **Requestbody:**
+
 ~~~typescript
 {
     vehicleId: number; // vehicle id of user
@@ -182,7 +68,9 @@ and PointOfInterest
     heading?: number; // Heading of the vehicle between 0 and 359
 }
 ~~~
+
 **Responsebody:**
+
 ~~~typescript
 {
     pos: Position; // The current position as measured by vehicle
@@ -194,71 +82,75 @@ and PointOfInterest
 }
 ~~~
 
-### GET /api/vehicles/website/:trackId
+### POST /api/vehicle?trackId=...?vehicle_name=...
 
-**Description:**
-Get information about all vehicles on specific track.
+**Description**: Get database uid for the app
 
 **Responsebody:**
+
 ~~~typescript
-[
 {
-    id: number;
-    name: string;
-    pos: Position;
-    heading?: number;     // between 0 and 360
-    batteryLevel: number;  // A percentage value between 0% and 100%
-},...
-]
+    vehicleId: number
+}
 ~~~
 
-### GET /api/vehicles/website/crudlist/:trackId
+### POST /api/vehicle
 
 **Description:**
 
-Used to get a list of all vehicles that are currently registered at a certain track.
-
-**Responsebody:**
-
-~~~typescript
-[
-    {
-        uid: number, // Null, if creating vehicle, some other value otherwise
-        name: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
-        typeId: number, // The id of the type
-        trackerIds?: string[]// A unique id to identify the tracker belonging to that vehicle
-    }
-,...
-]
-
-~~~
-
-### POST /api/vehicles/website/:trackId
-
-**Description:**
-
-Update or create a vehicle.
+Create a vehicle. TrackId needs to be in payload.
 
 **Requestbody:**
 
 ~~~typescript
 {
-    uid?: number, // Uid of the vehicle
     name: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
     typeId: number, // The id of the type
     trackerIds?: string[] // A unique id to identify the tracker belonging to that vehicle
 }
 ~~~
 
-### DELETE /api/vehicles/website/:vehicleId
+### DELETE /api/vehicle/:vehicleId
+
+TODO: Rename this?
 
 **Description:**
 
 Delete a vehicle with a certain uid.
 
+### GET /api/vehicle/:vehicleId
+
+**Description:** Get information for vehicle with specific id.
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number,
+    name: string,
+    typeId: number,
+    trackerIds: string[]
+}
+~~~
+
+### PUT /api/vehicle/:vehicleId
+
+**Description:** Update vehicle by id.
+
+**Requestbody:**
+
+~~~typescript
+{
+    id: number,
+    name: string,
+    typeId: number,
+    trackerIds: string[]
+}
+~~~
+
 ## VehicleType
 
-### GET /api/vehicletype/website
+### GET /api/vehicletype
 
 **Description:**
 
@@ -269,32 +161,66 @@ Used to get a list of all vehicle types that are currently registered.
 ~~~typescript
 [
     {
-        uid: number, // A unique id of a vehicle type
+        id: number, // A unique id of a vehicle type
         name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-        description?: string // Perhaps a description of the type of vehicle, that is falls into this category
+        description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
+        icon: string,
     }
 ,...
 ]
-
 ~~~
 
-### POST /api/vehicletype/website
+### GET /api/vehicletype/:typeId
 
 **Description:**
 
-Update or create a vehicle type.
+Used to get a specific type by its id.
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number, // A unique id of a vehicle type
+    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string,
+}
+~~~
+
+### POST /api/vehicletype
+
+**Description:**
+
+Create a vehicle type.
 
 **Requestbody:**
 
 ~~~typescript
 {
-    uid?: number, // Null, if creating vehicle type, some other value otherwise
     name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-    description?: string // Perhaps a description of the type of vehicle, that is falls into this category
+    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string,
 }
 ~~~
 
-### DELETE /api/vehicletype/website/:typeId
+### PUT /api/vehicletype/:typeId
+
+**Description:**
+
+Update a vehicle type.
+
+**Requestbody:**
+
+~~~typescript
+{
+    id: number, // Unique id of the vehicle type
+    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string,
+}
+~~~
+
+### DELETE /api/vehicletype/:typeId
 
 **Description:**
 
@@ -302,37 +228,95 @@ Delete a vehicle type with a certain uid.
 
 ## Points of interest
 
-### POST /api/poi/website
+### GET /api/poi
 
 **Description:**
-Add or update POI.
+Get all POIs.
 
-**Requestbody:**
+**Responsebody:**
+
 ~~~typescript
- {
-    id?: number;                  // Set only if updating poi
-    type: POIType;
-    name?: string;
-    pos: Position;                // The position of the POI
-    isTurningPoint: boolean;      // Can the POI be used to turn a vehicle?
+[
+    {
+        id: number,
+        typeId: number,               // The id of the corresponding poi type
+        name: string,                 // A name for the poi, such as "Feldweg 2"
+        pos: Position,                // The position of the POI
+        isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
+        trackId: number,              // id of track the poi is on
+    },...
+]
+~~~
+
+### GET /api/poi/:poiId
+
+**Description:** Get one POI by its id
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number,
+    typeId: number,               // The id of the corresponding poi type
+    name: string,                 // A name for the poi, such as "Feldweg 2"
+    pos: Position,                // The position of the POI
+    isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
+    trackId: number,              // id of track the poi is on
 }
 ~~~
+
+### POST /api/poi
+
+**Description:**
+Create POI for a specific track.
+
+**Requestbody:**
+
+~~~typescript
+{
+    id: number,
+    typeId: number,               // The id of the corresponding poi type
+    name: string,                 // A name for the poi, such as "Feldweg 2"
+    pos: Position,                // The position of the POI
+    isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
+    trackId: number,              // id of track the poi is on
+}
+~~~
+
 **Response:**
 An ID or an error.
 
-### DELETE /api/poi/website/:poiId
+### PUT /api/poi/:poiId
+
+**Description:** Update POI
+
+**Requestbody:**
+
+~~~typescript
+{
+    id: number,
+    typeId: number,               // The id of the corresponding poi type
+    name: string,                 // A name for the poi, such as "Feldweg 2"
+    pos: Position,                // The position of the POI
+    isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
+    trackId: number,              // id of track the poi is on
+}
+~~~
+
+### DELETE /api/poi/:poiId
+
 **Description:**
 Delete a specific poi.
 
+## Track
 
-## Track upload
-
-### POST /api/trackupload/website
+### POST /api/track
 
 **Description:**
-Upload the data.
+Upload the data with geojson.
 
 **Requestbody:**
+
 ~~~typescript
 {
     start: string, //e.g. Malente
@@ -341,25 +325,113 @@ Upload the data.
 }
 ~~~
 
-## User management for website
+### GET /api/track
 
-### GET /api/users/website
-**Description**:  Used to display a list of all the available users 
+**Description:** List of tracks
 
-**Responsebody:** 
+**Responsebody:**
+
 ~~~typescript
 [
 {
     id: number,
+    start: string, //e.g. Malente
+    end: string, // e.g. Lütjenburg
+},...
+]
+~~~
+
+### GET /api/track/:trackId
+
+**Description:** Get specific track information for some track.
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number; // Positive integer to uniquely identify track
+    start: string; // E.g. "Malente"
+    end: string; // E.g. "Lütjenburg"
+    path: GeoJSON.GeoJSON;
+    length: number, // Total length of the track in meters
+}
+~~~
+
+### PUT /api/track/:trackId
+
+**Description:** update track by id
+
+TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
+
+### DELETE /track/:trackId
+
+**Description:** Delete track by id.
+
+### GET /track/:trackId/vehicles
+
+**Description:** Get information about all vehicles on specific track.
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+        id: number;
+        pos?: Position,       // undefined if position is unknown.
+        percentagePosition?: number, // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+        heading?: number;     // between 0 and 360
+        name: string;
+        type: number;
+        trackerIds: string[]
+    }
+    ,...
+]
+~~~
+
+### GET /track/:trackId/pois
+
+**Description:** Get all pois for some track.
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+        id: number,
+        name: string,
+        percentagePosition: number,  // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+        typeId: number,
+        description?: string,
+        pos: Position, // A gps position of the poi
+        isTurningPoint: boolean, // Can a vehicle be turned at this poi?
+        trackId: number
+    }
+    ,...
+]
+~~~
+
+## User management for website
+
+### GET /api/user
+
+**Description**:  Used to display a list of all the available users.
+
+**Responsebody:**
+
+~~~typescript
+[
+{
     username: string
 },...
 ]
 ~~~
 
-### POST /api/users/website
+### POST /api/user
+
 **Description:** Used to add a user with a fixed password that later needs to be changed. Only for logged in users.
 
 **Requestbody:**
+
 ~~~typescript
 {
     username: string,
@@ -367,11 +439,12 @@ Upload the data.
 }
 ~~~
 
+### PUT /api/user/password
 
-### POST /api/users/website/password
-**Description:** Used to change the own password. Only for logged in users.
+**Description:** Used to change the own password. Only for logged in users. Old password needs to be correct.
 
 **Requestbody:**
+
 ~~~typescript
 {
     oldPassword: string,
@@ -379,5 +452,207 @@ Upload the data.
 }
 ~~~
 
-### DELETE /api/users/website/:userId
+### DELETE /api/user/:userId
+
 **Description:** Used to delete user with `userId`. Only for logged in users.
+
+### PUT /user/name
+
+**Description:** Used to change own username. Only for logged in users.
+
+**Requestbody:**
+
+~~~typescript
+{
+    username: string
+}
+~~~
+
+## Tracker
+
+### GET /api/tracker
+
+**Description:** Get information of all trackers.
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+        id: string,
+        vehicleId?: number
+        data?: any,
+    },...
+]
+~~~
+
+### GET /api/tracker/:trackerId
+
+**Description:** Get a specific tracker's information.
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: string,
+    vehicleId?: number
+    data?: any,
+}
+~~~
+
+### POST /api/tracker
+
+**Description:** Create a tracker.
+
+**Requestbody**:
+
+~~~typescript
+{
+    id: string,
+    vehicleId?: number
+    data?: any,
+}
+~~~
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: string,
+    vehicleId?: number
+    data?: any,
+}
+~~~
+
+### PUT /api/tracker/:trackerId
+
+**Description:** Update a specific tracker.
+
+**Requestbody:**
+
+~~~typescript
+{
+    id: string,
+    vehicleId?: number
+    data?: any,
+}
+~~~
+
+### DELETE /api/tracker/:trackerId
+
+**Description:** Delete a specific tracker.
+
+### POST /api/tracker/oyster/lorawan
+
+**Description:** Upload link for the data from the LoRaWAN trackers.
+
+**Requestbody:**
+
+~~~typescript
+{
+    end_device_ids: EndDeviceIdsTracker,
+    received_at: string,
+    uplink_message: UplinkMessageTracker,
+}
+~~~
+
+with EndDeviceIdsTracker:
+
+~~~typescript
+{
+    device_id: string,
+
+}
+~~~
+
+and UplinkMessageTracker:
+
+~~~typescript
+{
+    f_port: number,
+    decoded_payload: DecodedPayloadTracker,
+}
+~~~
+
+and DecodedPayloadTracker:
+
+~~~typescript
+{
+    batV: number,
+    fixFailed: boolean,
+    headingDeg: number,
+    inTrip: boolean,
+    latitudeDeg: number,
+    longitudeDeg: number,
+    speedKmph: number,
+    type: string,
+}
+~~~
+
+## POIType
+
+### GET /api/poitype
+
+**Description:** Get all poitypes
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+        id: number,
+        name: string,
+        icon: string,
+        description?: string
+    }
+    ,...
+]
+~~~
+
+### GET /api/poitype/:typeId
+
+**Description:** Get poitype by id
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number,
+    name: string,
+    icon: string,
+    description?: string
+}
+~~~
+
+### POST /api/poitype
+
+**Description:** Create new poitype.
+
+**Responsebody:**
+
+~~~typescript
+{
+    name: string,
+    icon: string,
+    description?: string
+}
+~~~
+
+### PUT /api/poitype/:typeId
+
+**Description:** Update poitype.
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number,
+    name: string,
+    icon: string,
+    description?: string
+}
+~~~
+
+### DELETE /api/poitype/:poitypeId
+
+**Description:** Delete poitype.
