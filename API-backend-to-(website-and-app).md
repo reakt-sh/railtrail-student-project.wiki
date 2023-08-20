@@ -495,7 +495,7 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId?: number
+    vehicleId: number | null,
     data?: any,
 }
 ~~~
@@ -509,7 +509,7 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId?: number
+    vehicleId: number | null,
     data?: any,
 }
 ~~~
@@ -519,7 +519,7 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId?: number
+    vehicleId: number | null,
     data?: any,
 }
 ~~~
@@ -533,7 +533,7 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId?: number
+    vehicleId: number | null
     data?: any,
 }
 ~~~
