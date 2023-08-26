@@ -73,7 +73,7 @@ Page loads may be slow as pages are rendered on demand.
 ## Vehicle simulator
 
 ~~~
-export BACKEND_URI=http://localhost:8080/api/oyster/lorawan
+export BACKEND_URI=http://localhost:8080/api/tracker/oyster/lorawan
 cd Railtrail/vehicle-simulator
 python src/main.py
 ~~~
