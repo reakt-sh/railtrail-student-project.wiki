@@ -29,7 +29,6 @@ cd Railtrail/Server
 npm i
 npx prisma generate
 npx prisma db push            # ensure that the database is reachable
-npm run generate-guards       # Currently not used
 npm run start
 ~~~
 
@@ -39,7 +38,6 @@ npm run start
 cd Railtrail/Server
 npm i
 npm run prisma                # ensure that the database is reachable
-npm run generate-guards       # Currently not used
 npm run dev
 ~~~
 
