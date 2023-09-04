@@ -268,6 +268,17 @@ Create a vehicle type.
 }
 ~~~
 
+**Responsebody:**
+
+~~~typescript
+{
+    id: number, // Database unique id
+    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string,
+}
+~~~
+
 ### PUT /api/vehicletype/:typeId
 
 **Description:**
