@@ -218,6 +218,23 @@ Used to get a list of all vehicle types that are currently registered.
 ]
 ~~~
 
+### GET /api/vehicletype?name=<placeholder>
+
+**Description:**
+
+Used to get a vehicle type with a specific name
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number, // A unique id of a vehicle type
+    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string,
+}
+~~~
+
 ### GET /api/vehicletype/:typeId
 
 **Description:**
