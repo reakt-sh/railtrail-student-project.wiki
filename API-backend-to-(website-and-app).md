@@ -218,7 +218,7 @@ Used to get a list of all vehicle types that are currently registered.
 ]
 ~~~
 
-### GET /api/vehicletype?name=<placeholder>
+### GET /api/vehicletype?name=...
 
 **Description:**
 
