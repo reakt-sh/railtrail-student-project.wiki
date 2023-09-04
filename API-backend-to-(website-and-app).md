@@ -786,6 +786,6 @@ with `POITypeIcon`
 }
 ~~~
 
-### DELETE /api/poitype/:poitypeId
+### DELETE /api/poitype/:typeId
 
 **Description:** Delete poitype.
