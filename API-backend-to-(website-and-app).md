@@ -52,7 +52,7 @@ if username is not there yet.
 
 On error: 400
 
-## Vehicle
+## Vehicles
 
 ### PUT /api/vehicles/app
 
@@ -75,10 +75,26 @@ On error: 400
 {
     pos: Position; // The current position as measured by vehicle
     heading: number; // Heading of the vehicle between 0 and 359
-    vehiclesNearUser: Vehicle[]; // Vehicles that should be marked on the map
+    vehiclesNearUser: VehicleApp[]; // Vehicles that should be marked on the map
     percentagePositionOnTrack: number; // Percentage (0-100) e.g. 0% Malente; 100% Lütjenburg
     speed: number // Speed in km/h
     passingPosition?: Position; // Only set if needed
+}
+~~~
+
+with `VehicleApp`as 
+
+~~~typescript
+{
+    id: number // unique id of the vehicle
+    headingTowardsUser?: boolean // Is the other vehicle heading towards the user?
+    pos?: Position // undefined if position is unknown.
+    percentagePosition?: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+    heading?: number // between 0 and 360
+    name: string   // The track-unique vehicle name
+    track: number  // The tracks id
+    type: number   // The VehicleType id
+    trackerIds: string[] // Some associated trackers
 }
 ~~~
 
