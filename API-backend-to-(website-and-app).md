@@ -69,6 +69,14 @@ On error: 400
 }
 ~~~
 
+where `Position` is defined as
+
+~~~typescript
+{
+    lat: number, // Latitude
+    lng: number  // Longitude
+~~~
+
 **Responsebody:**
 
 ~~~typescript
@@ -317,6 +325,7 @@ Get all POIs.
         id: number,
         typeId: number,               // The id of the corresponding poi type
         name: string,                 // A name for the poi, such as "Feldweg 2"
+        description?: string,         // An optional description that can be added to a poi
         pos: Position,                // The position of the POI
         isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
         trackId: number,              // id of track the poi is on
@@ -335,6 +344,7 @@ Get all POIs.
     id: number,
     typeId: number,               // The id of the corresponding poi type
     name: string,                 // A name for the poi, such as "Feldweg 2"
+    description?: string,         // An optional description that can be added to a poi
     pos: Position,                // The position of the POI
     isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
     trackId: number,              // id of track the poi is on
@@ -350,9 +360,9 @@ Create POI for a specific track.
 
 ~~~typescript
 {
-    id: number,
     typeId: number,               // The id of the corresponding poi type
     name: string,                 // A name for the poi, such as "Feldweg 2"
+    description?: string,         // An optional description that can be added to a poi    
     pos: Position,                // The position of the POI
     isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
     trackId: number,              // id of track the poi is on
@@ -360,11 +370,15 @@ Create POI for a specific track.
 ~~~
 
 **Response:**
-An ID or an error.
+~~~typescript
+{
+    id: number    // The unique id of the newly created poi.
+}
+~~~
 
 ### PUT /api/poi/:poiId
 
-**Description:** Update POI
+**Description:** Update a point of interest
 
 **Requestbody:**
 
@@ -373,9 +387,17 @@ An ID or an error.
     id: number,
     typeId: number,               // The id of the corresponding poi type
     name: string,                 // A name for the poi, such as "Feldweg 2"
+    description?: string,         // An optional description that can be added to a poi    
     pos: Position,                // The position of the POI
     isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
     trackId: number,              // id of track the poi is on
+}
+~~~
+
+**Response:**
+~~~typescript
+{
+    id: number    // The unique id of the updated poi
 }
 ~~~
 
@@ -437,7 +459,15 @@ Upload the data with geojson.
 
 **Description:** update track by id
 
-TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
+**Requestbody:**
+
+~~~typescript
+{
+    start: string //e.g. Malente
+    end: string // e.g. Lütjenburg
+    path: FeatureCollection<Point, GeoJsonProperties> // The track as geojson
+}
+~~~
 
 ### DELETE /track/:trackId
 
@@ -452,13 +482,14 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 [
     {
-        id: number;
-        pos?: Position,       // undefined if position is unknown.
-        percentagePosition?: number, // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-        heading?: number;     // between 0 and 360
-        name: string;
-        type: number;
-        trackerIds: string[]
+        id: number
+	pos?: Position // undefined if position is unknown.
+	percentagePosition?: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+	heading?: number // between 0 and 360
+        name: string
+	track: number
+	type: number
+	trackerIds: string[]
     }
     ,...
 ]
@@ -528,21 +559,23 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 }
 ~~~
 
-### DELETE /api/user/:userId
+### PUT /api/user/name
 
-**Description:** Used to delete user with `userId`. Only for logged in users.
-
-### PUT /user/name
-
-**Description:** Used to change own username. Only for logged in users.
+**Description:** Used to change the own password. Only for logged in users. Old password needs to be correct.
 
 **Requestbody:**
 
 ~~~typescript
 {
-    username: string
+    oldUsername: string,
+    newUsername: string
 }
 ~~~
+
+
+### DELETE /api/user/:userId
+
+**Description:** Used to delete user with `userId`. Only for logged in users.
 
 ## Tracker
 
@@ -556,8 +589,8 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 [
     {
         id: string,
-        vehicleId?: number
-        data?: any,
+        vehicleId: number | null,  // The id of the corresponding vehicle if there is such
+        data?: unknown,   // optional additional data
     },...
 ]
 ~~~
@@ -571,8 +604,8 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId: number | null,
-    data?: any,
+    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
+    data?: unknown,   // optional additional data
 }
 ~~~
 
@@ -585,8 +618,8 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId: number | null,
-    data?: any,
+    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
+    data?: unknown,   // optional additional data
 }
 ~~~
 
@@ -595,8 +628,8 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId: number | null,
-    data?: any,
+    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
+    data?: unknown,   // optional additional data
 }
 ~~~
 
@@ -609,8 +642,8 @@ TODO Was soll hier geupdatet werden? Nur der Track oder auch zugehörige POIs?
 ~~~typescript
 {
     id: string,
-    vehicleId: number | null
-    data?: any,
+    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
+    data?: unknown,   // optional additional data
 }
 ~~~
 
@@ -677,12 +710,25 @@ and DecodedPayloadTracker:
 [
     {
         id: number,
-        name: string,
-        icon: string,
-        description?: string
+        name: string,   // Name of the poi type such as "Haltepunkt"
+        icon: POITypeIcon,  // Enum corresponding to certain icons
+        description?: string // An optional additional description
     }
     ,...
 ]
+~~~
+
+with `POITypeIcon`
+
+~~~typescript
+{
+    Generic = 0,
+    LevelCrossing = 1,
+    LesserLevelCrossing = 2,
+    Picnic = 3,
+    TrackEnd = 4,
+    TurningPoint = 5,
+}
 ~~~
 
 ### GET /api/poitype/:typeId
@@ -694,9 +740,9 @@ and DecodedPayloadTracker:
 ~~~typescript
 {
     id: number,
-    name: string,
-    icon: string,
-    description?: string
+    name: string,   // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon,   // Enum corresponding to certain icons
+    description?: string // An optional additional description
 }
 ~~~
 
@@ -704,13 +750,24 @@ and DecodedPayloadTracker:
 
 **Description:** Create new poitype.
 
+**Requestbody:**
+
+~~~typescript
+{
+    name: string,   // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon,   // Enum corresponding to certain icons
+    description?: string // An optional additional description
+}
+~~~
+
 **Responsebody:**
 
 ~~~typescript
 {
-    name: string,
-    icon: string,
-    description?: string
+    id: number,
+    name: string,   // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon,   // Enum corresponding to certain icons
+    description?: string // An optional additional description
 }
 ~~~
 
@@ -718,7 +775,7 @@ and DecodedPayloadTracker:
 
 **Description:** Update poitype.
 
-**Responsebody:**
+**Requestbody:**
 
 ~~~typescript
 {
