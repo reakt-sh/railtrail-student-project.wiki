@@ -119,7 +119,42 @@ with `VehicleApp`as
 }
 ~~~
 
-### POST /api/vehicle
+### GET /api/vehicles
+
+**Description:** Get information of all vehicles.
+
+**Responsebody:**
+
+~~~typescript
+[
+{
+    id: number, // Unique id of vehicle
+    name: string, // Vehicles name that is track-unique
+    type: number, // VehicleType Id
+    trackerIds: string[],
+    track: number // Track id
+},...
+]
+~~~
+
+
+### GET /api/vehicle/:vehicleId
+
+**Description:** Get information for vehicle with specific id.
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number, // Unique id of vehicle
+    name: string, // Vehicles name that is track-unique
+    type: number, // VehicleType Id
+    trackerIds: string[],
+    track: number // Track id
+}
+~~~
+
+### POST /api/vehicles
 
 **Description:**
 
@@ -130,35 +165,17 @@ Create a vehicle. TrackId needs to be in payload.
 ~~~typescript
 {
     name: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
-    typeId: number, // The id of the type
-    trackerIds?: string[] // A unique id to identify the tracker belonging to that vehicle
+    track: number, // Track id for vehicle
+    type: number, // The id of the type
+    trackerIds: string[] // A possibly empty list of unique ids to identify the trackers belonging to that vehicle
 }
 ~~~
-
-### DELETE /api/vehicle/:vehicleId
-
-TODO: Rename this?
-
-**Description:**
-
-Delete a vehicle with a certain uid.
-
-### GET /api/vehicle/:vehicleId
-
-**Description:** Get information for vehicle with specific id.
 
 **Responsebody:**
 
-~~~typescript
-{
-    id: number,
-    name: string,
-    typeId: number,
-    trackerIds: string[]
-}
-~~~
+Contains only the Unique id of the newly created vehicle.
 
-### PUT /api/vehicle/:vehicleId
+### PUT /api/vehicles/:vehicleId
 
 **Description:** Update vehicle by id.
 
@@ -166,12 +183,18 @@ Delete a vehicle with a certain uid.
 
 ~~~typescript
 {
-    id: number,
-    name: string,
-    typeId: number,
-    trackerIds: string[]
+    name: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
+    track: number, // Track id for vehicle
+    type: number, // The id of the type
+    trackerIds: string[] // A possibly empty list of unique ids to identify the trackers belonging to that vehicle
 }
 ~~~
+
+### DELETE /api/vehicles/:vehicleId
+
+**Description:**
+
+Delete a vehicle with a certain uid.
 
 ## VehicleType
 
