@@ -54,7 +54,7 @@ On error: 400
 
 ## Vehicle
 
-### PUT /api/app/vehicle
+### PUT /api/vehicles/app
 
 **Description:** Shares position of app with the server and requests information about close vehicles.
 
@@ -82,9 +82,18 @@ On error: 400
 }
 ~~~
 
-### POST /api/vehicle?trackId=...?vehicle_name=...
+### PUT /api/vehicles/getId
 
-**Description**: Get database uid for the app
+**Description**: Get database uid of a vehicle for the app
+
+**Requestbody:**
+
+~~~typescript
+{
+    vehicleName: string
+    trackId: number
+}
+~~~
 
 **Responsebody:**
 
