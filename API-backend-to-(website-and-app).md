@@ -138,7 +138,7 @@ with `VehicleApp`as
 ~~~
 
 
-### GET /api/vehicle/:vehicleId
+### GET /api/vehicles/:vehicleId
 
 **Description:** Get information for vehicle with specific id.
 
