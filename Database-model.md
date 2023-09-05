@@ -4,13 +4,53 @@ RailTrail uses [Prisma](https://www.prisma.io/docs) and [PostgreSQL](https://www
 The documentation below describes the currently present datamodels, their purpose and properties and additionally their relation to each other.
 In the implementation these models can be accessed with the database service which can be imported via
 ```ts
+// Example import
 import database from "./database.service"
 ```
 for any other service.
 
-# Models
-The models are implemented via [Prisma](https://www.prisma.io/docs) which allows developers to update typescript objects and database schema in one process and functions as an ORM in such a way that even [Migration](https://www.prisma.io/docs/concepts/components/prisma-migrate) is possible.
+# Prisma
+We use Prisma to design our models and update our system accordingly, therefore we would like to give a quick introduction to prisma to understand which files influence our system, which are automatically generated and which would need changing during development.
 
+> :warning: **Disclaimer**: This following section is **not** a tutorial on how to use prisma! It is a very simplified description how we are using Prisma in the Railtrail Project and which benefits we are gathering from it.<br>
+For specific information regarding Prisma please refer to the [original Prisma documentation!](https://www.prisma.io/docs)
+
+## Prisma Schema
+Prisma is an object-relational mapping (ORM) tool which not only allows database access via typescript models but also automatically generates and updates typescript code for said models beside updating the connected database's schema depending on the models.
+
+The foundation for prisma is one file: `prisma/schema.prisma` . This file describes the following
+* which client should be used to generate code
+* where our databse is located
+* which data should be generated and maintained, aka our models
+
+## Usage
+### prisma generate
+Via the command `prisma generate` Prisma uses the generator `PrismaClient`, which we described in the Prisma Schema, to interprete our described models into typescript code.
+
+This not only includes the direct models we designed but also interfaces for object deconstructions, relations between the models, functions based around these models and functionality on scenarios (for example: The result by deletion).
+
+All this generated code can then be accessed via
+```ts
+// Example: Import model user from prisma
+import { User } from "@prisma/client"
+```
+in the whole project.
+
+All data within this `@prisma/client` is either default prisma or specific automatically generated code for our project resulting in only to apply changes to `prisma/schema.prisma` to change for example a data type.
+
+### prisma db push
+Via the command `prisma db push` Prisma can update the database schema in our connected database accordingly to the applied changes in our `prisma/schema.prisma`. This results in only to apply changes to `prisma/schema.prisma` to update not only our code but also the connected database. (See also [Migration](https://www.prisma.io/docs/concepts/components/prisma-migrate))
+
+### Seeding
+Via the command `ts-node prisma/seed.ts` a script will be executed which initializes the database for our system.
+The script checks if any user , types for point of interest and types for vehicles are present. If no data is present, data will be inserted into the database accordingly to ensure a functional environment for example the adminstrative website.
+
+
+All three commands will be executed at start of the service.
+
+<hr>
+
+# Models
 The database service is implemented with modularity in mind. Therefore each similar model is sharing one controller that handles access via prisma for these models. These controller can be found in `Server/src/services/db`.
 The following models are currently available:
 
@@ -24,6 +64,8 @@ The following models are currently available:
 | [Vehicle](#vehicle) | representation of a vehicle | VehicleController |
 | [Tracker](#tracker) | gps tracker that are mounted on the vehicle | TrackerController |
 | [Log](#log) | gps data received from a tracker and/or app to a given point of time | LogController |
+
+Each `save(...)` and `update(...)` method of a controller is using an interface of prisma so that updating these methods is not necessary!   
 
 ## User
 Represents the login data provided for the adminstrative website.
