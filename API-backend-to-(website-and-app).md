@@ -2,6 +2,91 @@
 
 The syntax for the Requestbody and Responsebody will be a mixture of Typescript and JSON. That means a valid example for {hello?: string} would be {hello: "hello"} and also {}
 
+## Init
+
+These routes are only used by the app.
+
+### GET /api/init/app/track/:trackId
+
+**Description:**
+Get information about the current track such as the tracks id, the tracks name, the GeoJSON path, the length and the POI's.
+
+**Responsebody:**
+
+~~~typescript
+{
+	trackId: number
+	trackName: string
+	trackPath: GeoJSON.FeatureCollection
+	trackLength: number
+	pointsOfInterest: PointOfInterest[]
+}
+~~~
+
+with `PointOfInterest`
+
+~~~typescript
+{
+	id: number
+	percentagePosition: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+	typeId: number
+	name: string
+	description?: string
+	pos: Position // A gps position of the poi
+	isTurningPoint: boolean // Can a vehicle be turned at this poi?
+	trackId: number
+}
+~~~
+
+and `Position`
+
+~~~typescript
+{
+	lat: number
+	lng: number
+}
+~~~
+
+### GET /api/init/app/tracks
+
+**Description:**
+Get some basic information (id, start, end) about all tracks within the system.
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+	id: number // Positive integer to uniquely identify track
+	name: string // E.g. "Malente-Lütjenburg"
+    },...
+]
+~~~
+
+### PUT /api/init/app
+
+**Description:**
+Get track information for track that is closest to the current position.
+
+**Requestbody:**
+~~~typescript
+{
+	pos: Position
+}
+~~~
+
+**Responsebody:**
+
+~~~typescript
+{
+	trackId: number
+	trackName: string
+	trackPath: GeoJSON.FeatureCollection
+	trackLength: number
+	pointsOfInterest: PointOfInterest[]
+}
+~~~
+
 ## Login
 
 ### POST /api/login
