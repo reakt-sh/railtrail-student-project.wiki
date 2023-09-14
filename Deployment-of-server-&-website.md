@@ -27,8 +27,8 @@ Rename `.env.example` to `.env`
 ~~~
 cd Railtrail/Server
 npm i
-npx prisma generate
-npx prisma db push            # ensure that the database is reachable
+npm run prisma
+npm run build
 npm run start
 ~~~
 
