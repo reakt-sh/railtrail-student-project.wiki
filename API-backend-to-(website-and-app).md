@@ -16,10 +16,10 @@ Get information about the current track such as the tracks id, the tracks name, 
 ~~~typescript
 {
 	trackId: number
-	trackName: string
-	trackPath: GeoJSON.FeatureCollection
-	trackLength: number
-	pointsOfInterest: PointOfInterest[]
+	trackName: string   // The name of the track, e.g. 'Malente-Lütjenburg'
+	trackPath: FeatureCollection<LineString>   // The path of the track as a linestring
+	trackLength: number // The length of the track in km 
+	pointsOfInterest: PointOfInterest[] // A list of points of interest on the given track
 }
 ~~~
 
@@ -29,12 +29,12 @@ with `PointOfInterest`
 {
 	id: number
 	percentagePosition: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-	typeId: number
-	name: string
-	description?: string
+	typeId: number  // Maps as Generic = 0,	LevelCrossing = 1, LesserLevelCrossing = 2, Picnic = 3, TrackEnd = 4, TurningPoint = 5
+	name: string  // Name of the POI such as 'Haltepunkt Friederikental'
+	description?: string  // Optional description of the poi
 	pos: Position // A gps position of the poi
 	isTurningPoint: boolean // Can a vehicle be turned at this poi?
-	trackId: number
+	trackId: number  // Id of the track the poi is on
 }
 ~~~
 
@@ -42,8 +42,8 @@ and `Position`
 
 ~~~typescript
 {
-	lat: number
-	lng: number
+	lat: number  // Latitude of the gps position
+	lng: number  // Longitude of the gps position
 }
 ~~~
 
@@ -57,7 +57,7 @@ Get some basic information (id, start, end) about all tracks within the system.
 ~~~typescript
 [
     {
-	id: number // Positive integer to uniquely identify track
+	id: number
 	name: string // E.g. "Malente-Lütjenburg"
     },...
 ]
@@ -80,10 +80,10 @@ Get track information for track that is closest to the current position.
 ~~~typescript
 {
 	trackId: number
-	trackName: string
-	trackPath: GeoJSON.FeatureCollection
-	trackLength: number
-	pointsOfInterest: PointOfInterest[]
+	trackName: string   // The name of the track, e.g. 'Malente-Lütjenburg'
+	trackPath: FeatureCollection<LineString>   // The path of the track as a linestring
+	trackLength: number // The length of the track in km 
+	pointsOfInterest: PointOfInterest[] // A list of points of interest on the given track
 }
 ~~~
 
@@ -139,58 +139,6 @@ On error: 400
 
 ## Vehicles
 
-### PUT /api/vehicles/app
-
-**Description:** Shares position of app with the server and requests information about close vehicles.
-
-**Requestbody:**
-
-~~~typescript
-{
-    vehicleId: number; // vehicle id of user
-    pos?: Position; // the current position of user
-    speed?: number // Speed in km/h
-    heading?: number; // Heading of the vehicle between 0 and 359
-}
-~~~
-
-where `Position` is defined as
-
-~~~typescript
-{
-    lat: number, // Latitude
-    lng: number  // Longitude
-~~~
-
-**Responsebody:**
-
-~~~typescript
-{
-    pos: Position; // The current position as measured by vehicle
-    heading: number; // Heading of the vehicle between 0 and 359
-    vehiclesNearUser: VehicleApp[]; // Vehicles that should be marked on the map
-    percentagePositionOnTrack: number; // Percentage (0-100) e.g. 0% Malente; 100% Lütjenburg
-    speed: number // Speed in km/h
-    passingPosition?: Position; // Only set if needed
-}
-~~~
-
-with `VehicleApp`as 
-
-~~~typescript
-{
-    id: number // unique id of the vehicle
-    headingTowardsUser?: boolean // Is the other vehicle heading towards the user?
-    pos?: Position // undefined if position is unknown.
-    percentagePosition?: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-    heading?: number // between 0 and 360
-    name: string   // The track-unique vehicle name
-    track: number  // The tracks id
-    type: number   // The VehicleType id
-    trackerIds: string[] // Some associated trackers
-}
-~~~
-
 ### PUT /api/vehicles/getId
 
 **Description**: Get database uid of a vehicle for the app
@@ -212,6 +160,51 @@ with `VehicleApp`as
 }
 ~~~
 
+### PUT /api/vehicles/app
+
+**Description:** Shares position of app with the server and requests information about close vehicles.
+
+**Requestbody:**
+
+~~~typescript
+{
+    vehicleId: number,
+    pos?: Position, // the current position of user
+    speed?: number, // Speed in km/h
+    heading?: number, // Heading of the vehicle between 0 and 359
+    timestamp?: number  // Timestamp of gps measurement in milliseconds since epoch
+}
+~~~
+
+**Responsebody:**
+
+~~~typescript
+{
+    pos: Position; // The current position as measured by vehicle
+    heading: number; // Heading of the vehicle between 0 and 359
+    vehiclesNearUser: VehicleApp[]; // Vehicles that should be marked on the map
+    percentagePositionOnTrack: number; // Percentage (0-100) e.g. 0% Malente; 100% Lütjenburg
+    speed: number // Speed in km/h
+    passingPosition?: Position; // Only set if needed
+}
+~~~
+
+with `VehicleApp`as 
+
+~~~typescript
+{
+    id: number
+    name: string   // The track-unique vehicle name
+    track: number  // The tracks id
+    type: number   // The VehicleType id
+    trackerIds: string[] // Some associated trackers
+    pos?: Position // undefined if position is unknown.
+    percentagePosition: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+    heading: number // between 0 and 360
+    headingTowardsUser?: boolean // Is the other vehicle heading towards the user?
+}
+~~~
+
 ### GET /api/vehicles
 
 **Description:** Get information of all vehicles.
@@ -221,7 +214,7 @@ with `VehicleApp`as
 ~~~typescript
 [
 {
-    id: number, // Unique id of vehicle
+    id: number,
     name: string, // Vehicles name that is track-unique
     type: number, // VehicleType Id
     trackerIds: string[],
@@ -239,7 +232,7 @@ with `VehicleApp`as
 
 ~~~typescript
 {
-    id: number, // Unique id of vehicle
+    id: number,
     name: string, // Vehicles name that is track-unique
     type: number, // VehicleType Id
     trackerIds: string[],
@@ -266,7 +259,7 @@ Create a vehicle. TrackId needs to be in payload.
 
 **Responsebody:**
 
-Contains only the Unique id of the newly created vehicle.
+Contains only the unique id of the newly created vehicle.
 
 ### PUT /api/vehicles/:vehicleId
 
@@ -305,27 +298,10 @@ Used to get a list of all vehicle types that are currently registered.
         id: number, // A unique id of a vehicle type
         name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
         description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
-        icon: string,
+        icon: string,  // Currently unused but might be added if other rail vehicles that need different icons are used
     }
 ,...
 ]
-~~~
-
-### GET /api/vehicletype?name=...
-
-**Description:**
-
-Used to get a vehicle type with a specific name
-
-**Responsebody:**
-
-~~~typescript
-{
-    id: number, // A unique id of a vehicle type
-    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
-    icon: string,
-}
 ~~~
 
 ### GET /api/vehicletype/:typeId
@@ -393,7 +369,7 @@ Update a vehicle type.
 
 **Description:**
 
-Delete a vehicle type with a certain uid.
+Delete a vehicle type with a certain uid. It is a soft delete under the hood
 
 ## Points of interest
 
@@ -412,7 +388,7 @@ Get all POIs.
         name: string,                 // A name for the poi, such as "Feldweg 2"
         description?: string,         // An optional description that can be added to a poi
         pos: Position,                // The position of the POI
-        isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
+        isTurningPoint: boolean,      // Deprecated currently
         trackId: number,              // id of track the poi is on
     },...
 ]
@@ -420,7 +396,7 @@ Get all POIs.
 
 ### GET /api/poi/:poiId
 
-**Description:** Get one POI by its id
+**Description:** Get one POI by its id.
 
 **Responsebody:**
 
@@ -460,6 +436,7 @@ Create POI for a specific track.
     id: number    // The unique id of the newly created poi.
 }
 ~~~
+and HTTP-Status 201.
 
 ### PUT /api/poi/:poiId
 
@@ -532,10 +509,10 @@ Upload the data with geojson.
 
 ~~~typescript
 {
-    id: number; // Positive integer to uniquely identify track
-    start: string; // E.g. "Malente"
-    end: string; // E.g. "Lütjenburg"
-    path: GeoJSON.GeoJSON;
+    id: number, // Positive integer to uniquely identify track
+    start: string, // E.g. "Malente"
+    end: string, // E.g. "Lütjenburg"
+    path: Feature<LineString>,
     length: number, // Total length of the track in meters
 }
 ~~~
@@ -550,7 +527,7 @@ Upload the data with geojson.
 {
     start: string //e.g. Malente
     end: string // e.g. Lütjenburg
-    path: FeatureCollection<Point, GeoJsonProperties> // The track as geojson
+    path: FeatureCollection<Point> // The track as geojson
 }
 ~~~
 
@@ -572,7 +549,7 @@ Upload the data with geojson.
 	percentagePosition?: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
 	heading?: number // between 0 and 360
         name: string
-	track: number
+   	track: number  // track id
 	type: number
 	trackerIds: string[]
     }
@@ -646,7 +623,7 @@ Upload the data with geojson.
 
 ### PUT /api/user/name
 
-**Description:** Used to change the own password. Only for logged in users. Old password needs to be correct.
+**Description:** Used to change the own password. Only for logged in users. Old username needs to be correct.
 
 **Requestbody:**
 
@@ -690,6 +667,7 @@ Upload the data with geojson.
 {
     id: string,
     vehicleId: number | null,  // The id of the corresponding vehicle if there is such
+    battery?: number, // Voltage of battery  
     data?: unknown,   // optional additional data
 }
 ~~~
@@ -704,6 +682,7 @@ Upload the data with geojson.
 {
     id: string,
     vehicleId: number | null,  // The id of the corresponding vehicle if there is such
+    battery?: number, // Voltage of battery  
     data?: unknown,   // optional additional data
 }
 ~~~
