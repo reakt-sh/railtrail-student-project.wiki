@@ -468,6 +468,98 @@ and HTTP-Status 201.
 **Description:**
 Delete a specific poi.
 
+## POIType
+
+### GET /api/poitype
+
+**Description:** Get all poitypes
+
+**Responsebody:**
+
+~~~typescript
+[
+    {
+        id: number,
+        name: string,   // Name of the poi type such as "Haltepunkt"
+        icon: POITypeIcon,  // Enum corresponding to certain icons
+        description?: string // An optional additional description
+    }
+    ,...
+]
+~~~
+
+with `POITypeIcon`
+
+~~~typescript
+{
+    Generic = 0,
+    LevelCrossing = 1,
+    LesserLevelCrossing = 2,
+    Picnic = 3,
+    TrackEnd = 4,
+    TurningPoint = 5,
+}
+~~~
+
+### GET /api/poitype/:typeId
+
+**Description:** Get poitype by id
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number,
+    name: string,   // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon,   // Enum corresponding to certain icons
+    description?: string // An optional additional description
+}
+~~~
+
+### POST /api/poitype
+
+**Description:** Create new poitype.
+
+**Requestbody:**
+
+~~~typescript
+{
+    name: string,   // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon,   // Enum corresponding to certain icons
+    description?: string // An optional additional description
+}
+~~~
+
+**Responsebody:**
+
+~~~typescript
+{
+    id: number,
+    name: string,   // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon,   // Enum corresponding to certain icons
+    description?: string // An optional additional description
+}
+~~~
+
+### PUT /api/poitype/:typeId
+
+**Description:** Update poitype.
+
+**Requestbody:**
+
+~~~typescript
+{
+    id: number,
+    name: string,
+    icon: string,
+    description?: string
+}
+~~~
+
+### DELETE /api/poitype/:typeId
+
+**Description:** Delete poitype.
+
 ## Track
 
 ### POST /api/track
@@ -762,94 +854,3 @@ and DecodedPayloadTracker:
 }
 ~~~
 
-## POIType
-
-### GET /api/poitype
-
-**Description:** Get all poitypes
-
-**Responsebody:**
-
-~~~typescript
-[
-    {
-        id: number,
-        name: string,   // Name of the poi type such as "Haltepunkt"
-        icon: POITypeIcon,  // Enum corresponding to certain icons
-        description?: string // An optional additional description
-    }
-    ,...
-]
-~~~
-
-with `POITypeIcon`
-
-~~~typescript
-{
-    Generic = 0,
-    LevelCrossing = 1,
-    LesserLevelCrossing = 2,
-    Picnic = 3,
-    TrackEnd = 4,
-    TurningPoint = 5,
-}
-~~~
-
-### GET /api/poitype/:typeId
-
-**Description:** Get poitype by id
-
-**Responsebody:**
-
-~~~typescript
-{
-    id: number,
-    name: string,   // Name of the poi type such as "Haltepunkt"
-    icon: POITypeIcon,   // Enum corresponding to certain icons
-    description?: string // An optional additional description
-}
-~~~
-
-### POST /api/poitype
-
-**Description:** Create new poitype.
-
-**Requestbody:**
-
-~~~typescript
-{
-    name: string,   // Name of the poi type such as "Haltepunkt"
-    icon: POITypeIcon,   // Enum corresponding to certain icons
-    description?: string // An optional additional description
-}
-~~~
-
-**Responsebody:**
-
-~~~typescript
-{
-    id: number,
-    name: string,   // Name of the poi type such as "Haltepunkt"
-    icon: POITypeIcon,   // Enum corresponding to certain icons
-    description?: string // An optional additional description
-}
-~~~
-
-### PUT /api/poitype/:typeId
-
-**Description:** Update poitype.
-
-**Requestbody:**
-
-~~~typescript
-{
-    id: number,
-    name: string,
-    icon: string,
-    description?: string
-}
-~~~
-
-### DELETE /api/poitype/:typeId
-
-**Description:** Delete poitype.
