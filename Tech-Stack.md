@@ -14,7 +14,7 @@ As an easy to use framework for some basic logging, we chose [winston](https://g
 
 ### Zod
 
-TODO
+[Zod](https://zod.dev) is our go to library for schema validation. It allows advanced types and can automatically infer TypeScript types.
 
 ### Turf.js
 
