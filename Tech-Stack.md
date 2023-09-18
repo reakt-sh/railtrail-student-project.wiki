@@ -12,7 +12,7 @@ As an easy to use framework for some basic logging, we chose `winston` as the lo
 
 JSON Web Tokens are a simple way and the industry standard to authenticate users. They can also be used to safely store session-information. E.g. usernames can be stored within the JWTs and read out whenever needed (providing the knowledge of the access token secret).
 
-### zod
+### Zod
 
 ### Turf.js
 
