@@ -139,3 +139,5 @@ SELECT * from "User";                                                    --- Loo
 
 SELECT "uid", "name", "isTurningPoint", "typeId", "trackId" from "POI";  --- Get a compact list of known POIs
 ~~~
+
+# TODO Global deployment
