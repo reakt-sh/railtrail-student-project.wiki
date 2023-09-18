@@ -14,7 +14,11 @@ As an easy to use framework for some basic logging, we chose [winston](https://g
 
 ### Zod
 
+TODO
+
 ### Turf.js
+
+TODO
 
 ### Prisma ORM
 
@@ -24,4 +28,8 @@ As an easy to use framework for some basic logging, we chose [winston](https://g
 
 ### NextJS
 
+TODO
+
 ### LeafletJS
+
+TODO
