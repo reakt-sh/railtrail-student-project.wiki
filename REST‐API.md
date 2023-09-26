@@ -1,6 +1,25 @@
 # Introduction
 
-The syntax for the Requestbody and Responsebody will be a mixture of Typescript and JSON. That means a valid example for {hello?: string} would be {hello: "hello"} and also {}
+The syntax for the Requestbody and Responsebody will be a mixture of Typescript and JSON. That means a valid example for 
+
+~~~typescript
+{
+    hello?: string
+}
+~~~
+
+would be
+ 
+~~~typescript
+{
+    hello: "hello"
+}
+~~~
+and also 
+~~~typescript
+{
+}
+~~~
 
 ## Init
 
@@ -16,10 +35,10 @@ Get information about the current track such as the tracks id, the tracks name, 
 ~~~typescript
 {
 	trackId: number
-	trackName: string   // The name of the track, e.g. 'Malente-Lütjenburg'
+	trackName: string                          // The name of the track, e.g. 'Malente-Lütjenburg'
 	trackPath: FeatureCollection<LineString>   // The path of the track as a linestring
-	trackLength: number // The length of the track in km 
-	pointsOfInterest: PointOfInterest[] // A list of points of interest on the given track
+	trackLength: number                        // The length of the track in km 
+	pointsOfInterest: PointOfInterest[]        // A list of points of interest on the given track
 }
 ~~~
 
@@ -28,13 +47,13 @@ with `PointOfInterest`
 ~~~typescript
 {
 	id: number
-	percentagePosition: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-	typeId: number  // Maps as Generic = 0,	LevelCrossing = 1, LesserLevelCrossing = 2, Picnic = 3, TrackEnd = 4, TurningPoint = 5
-	name: string  // Name of the POI such as 'Haltepunkt Friederikental'
-	description?: string  // Optional description of the poi
-	pos: Position // A gps position of the poi
-	isTurningPoint: boolean // Can a vehicle be turned at this poi?
-	trackId: number  // Id of the track the poi is on
+	percentagePosition: number // A position mapped onto percentage 0-100 e.g. 0% Malente; 100% Lütjenburg
+	typeId: number             // Maps as Generic = 0,	LevelCrossing = 1, LesserLevelCrossing = 2, Picnic = 3, TrackEnd = 4, TurningPoint = 5
+	name: string               // Name of the POI such as 'Haltepunkt Friederikental'
+	description?: string       // Optional description of the poi
+	pos: Position              // A gps position of the poi
+	isTurningPoint: boolean    // Can a vehicle be turned at this poi?
+	trackId: number            // Id of the track the poi is on
 }
 ~~~
 
@@ -80,10 +99,10 @@ Get track information for track that is closest to the current position.
 ~~~typescript
 {
 	trackId: number
-	trackName: string   // The name of the track, e.g. 'Malente-Lütjenburg'
+	trackName: string                          // The name of the track, e.g. 'Malente-Lütjenburg'
 	trackPath: FeatureCollection<LineString>   // The path of the track as a linestring
-	trackLength: number // The length of the track in km 
-	pointsOfInterest: PointOfInterest[] // A list of points of interest on the given track
+	trackLength: number                        // The length of the track in km 
+	pointsOfInterest: PointOfInterest[]        // A list of points of interest on the given track
 }
 ~~~
 
@@ -95,8 +114,8 @@ Get track information for track that is closest to the current position.
 
 ~~~typescript
 {
-    username: string; // The username that was entered into the login-form
-    password: string; // The password that was entered into the login-form
+    username: string  // The username that was entered into the login-form
+    password: string  // The password that was entered into the login-form
 }
 ~~~
 
@@ -104,7 +123,7 @@ Get track information for track that is closest to the current position.
 
 ~~~typescript
 {
-    token: string;    // A jwt session token
+    token: string   // A jwt session token
 }
 ~~~
 
@@ -143,10 +162,10 @@ On error: 401
 
 ~~~typescript
 {
-    vehicleId: number,
-    pos?: Position, // the current position of user
-    speed?: number, // Speed in km/h
-    heading?: number, // Heading of the vehicle between 0 and 359
+    vehicleId: number
+    pos?: Position      // the current position of user
+    speed?: number      // Speed in km/h
+    heading?: number    // Heading of the vehicle between 0 and 359
     timestamp?: number  // Timestamp of gps measurement in milliseconds since epoch
 }
 ~~~
@@ -155,12 +174,12 @@ On error: 401
 
 ~~~typescript
 {
-    pos: Position; // The current position as measured by vehicle
-    heading: number; // Heading of the vehicle between 0 and 359
-    vehiclesNearUser: VehicleApp[]; // Vehicles that should be marked on the map
-    percentagePositionOnTrack: number; // Percentage (0-100) e.g. 0% Malente; 100% Lütjenburg
-    speed: number // Speed in km/h
-    passingPosition?: Position; // Only set if needed
+    pos: Position                      // The current position as measured by vehicle
+    heading: number                    // Heading of the vehicle between 0 and 359
+    vehiclesNearUser: VehicleApp[]     // Vehicles that should be marked on the map
+    percentagePositionOnTrack: number  // Percentage (0-100) e.g. 0% Malente; 100% Lütjenburg
+    speed: number                      // Speed in km/h
+    passingPosition?: Position         // Only set if needed
 }
 ~~~
 
@@ -169,13 +188,13 @@ with `VehicleApp`as
 ~~~typescript
 {
     id: number
-    name: string   // The track-unique vehicle name
-    track: number  // The tracks id
-    type: number   // The VehicleType id
-    trackerIds: string[] // Some associated trackers
-    pos?: Position // undefined if position is unknown.
-    percentagePosition: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-    heading: number // between 0 and 360
+    name: string                 // The track-unique vehicle name
+    track: number                // The tracks id
+    type: number                 // The VehicleType id
+    trackerIds: string[]         // Some associated trackers
+    pos?: Position               // undefined if position is unknown.
+    percentagePosition: number   // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+    heading: number              // between 0 and 360
     headingTowardsUser?: boolean // Is the other vehicle heading towards the user?
 }
 ~~~
@@ -189,11 +208,11 @@ with `VehicleApp`as
 ~~~typescript
 [
 {
-    id: number,
-    name: string, // Vehicles name that is track-unique
-    type: number, // VehicleType Id
-    trackerIds: string[],
-    track: number // Track id
+    id: number
+    name: string           // Vehicles name that is track-unique
+    type: number           // VehicleType Id
+    trackerIds: string[]
+    track: number          // Track Id
 },...
 ]
 ~~~
@@ -207,11 +226,11 @@ with `VehicleApp`as
 
 ~~~typescript
 {
-    id: number,
-    name: string, // Vehicles name that is track-unique
-    type: number, // VehicleType Id
-    trackerIds: string[],
-    track: number // Track id
+    id: number
+    name: string              // Vehicles name that is track-unique
+    type: number              // VehicleType Id
+    trackerIds: string[]
+    track: number             // Track id
 }
 ~~~
 
@@ -225,9 +244,9 @@ Create a new vehicle.
 
 ~~~typescript
 {
-    name: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
-    track: number, // Track id for vehicle
-    type: number, // The id of the type
+    name: string         // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
+    track: number        // Track id for vehicle
+    type: number         // The id of the type
     trackerIds: string[] // A possibly empty list of unique ids to identify the trackers belonging to that vehicle
 }
 ~~~
@@ -244,10 +263,10 @@ Contains only the unique id of the newly created vehicle.
 
 ~~~typescript
 {
-    name: string, // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
-    track: number, // Track id for vehicle
-    type: number, // The id of the type
-    trackerIds: string[] // A possibly empty list of unique ids to identify the trackers belonging to that vehicle
+    name: string           // The name, that is attached to the vehicle, e.g. "1" for "Draisine 1"
+    track: number          // Track id for vehicle
+    type: number           // The id of the type
+    trackerIds: string[]   // A possibly empty list of unique ids to identify the trackers belonging to that vehicle
 }
 ~~~
 
@@ -270,10 +289,10 @@ Get a list of all vehicle types that are currently registered.
 ~~~typescript
 [
     {
-        id: number, // A unique id of a vehicle type
-        name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-        description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
-        icon: string,  // Currently unused but might be added if other rail vehicles that need different icons are used
+        id: number            // A unique id of a vehicle type
+        name: string          // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+        description?: string  // Perhaps a description of the type of vehicle, that is falls into this category
+        icon: string          // Currently unused but might be added if other rail vehicles that need different icons are used
     }
 ,...
 ]
@@ -289,10 +308,10 @@ Get a specific type by its id.
 
 ~~~typescript
 {
-    id: number, // A unique id of a vehicle type
-    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
-    icon: string,
+    id: number            // A unique id of a vehicle type
+    name: string          // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string  // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string          // Currently unused but might be added if other rail vehicles that need different icons are used
 }
 ~~~
 
@@ -306,9 +325,9 @@ Create a new vehicle type.
 
 ~~~typescript
 {
-    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
-    icon: string,
+    name: string          // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string  // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string          // Currently unused but might be added if other rail vehicles that need different icons are used
 }
 ~~~
 
@@ -316,10 +335,10 @@ Create a new vehicle type.
 
 ~~~typescript
 {
-    id: number, // Database unique id
-    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
-    icon: string,
+    id: number            // A unique id of a vehicle type
+    name: string          // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string  // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string          // Currently unused but might be added if other rail vehicles that need different icons are used
 }
 ~~~
 
@@ -333,10 +352,10 @@ Update a vehicle type.
 
 ~~~typescript
 {
-    id: number, // Unique id of the vehicle type
-    name: string, // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
-    description?: string, // Perhaps a description of the type of vehicle, that is falls into this category
-    icon: string,
+    id: number            // A unique id of a vehicle type
+    name: string          // A descriptive name of the vehicle type, e.g. "Draisine", "High-Speed Train",..
+    description?: string  // Perhaps a description of the type of vehicle, that is falls into this category
+    icon: string          // Currently unused but might be added if other rail vehicles that need different icons are used
 }
 ~~~
 
@@ -358,13 +377,13 @@ Get all POIs.
 ~~~typescript
 [
     {
-        id: number,
-        typeId: number,               // The id of the corresponding poi type
-        name: string,                 // A name for the poi, such as "Feldweg 2"
-        description?: string,         // An optional description that can be added to a poi
-        pos: Position,                // The position of the POI
-        isTurningPoint: boolean,      // Deprecated currently
-        trackId: number,              // id of track the poi is on
+        id: number
+        typeId: number               // The id of the corresponding poi type
+        name: string                 // A name for the poi, such as "Feldweg 2"
+        description?: string         // An optional description that can be added to a poi
+        pos: Position                // The position of the POI
+        isTurningPoint: boolean      // Deprecated currently
+        trackId: number              // id of track the poi is on
     },...
 ]
 ~~~
@@ -377,13 +396,13 @@ Get all POIs.
 
 ~~~typescript
 {
-    id: number,
-    typeId: number,               // The id of the corresponding poi type
-    name: string,                 // A name for the poi, such as "Feldweg 2"
-    description?: string,         // An optional description that can be added to a poi
-    pos: Position,                // The position of the POI
-    isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
-    trackId: number,              // id of track the poi is on
+    id: number
+    typeId: number               // The id of the corresponding poi type
+    name: string                 // A name for the poi, such as "Feldweg 2"
+    description?: string         // An optional description that can be added to a poi
+    pos: Position                // The position of the POI
+    isTurningPoint: boolean      // Deprecated currently
+    trackId: number              // id of track the poi is on
 }
 ~~~
 
@@ -396,12 +415,12 @@ Create new POI for a specific track.
 
 ~~~typescript
 {
-    typeId: number,               // The id of the corresponding poi type
-    name: string,                 // A name for the poi, such as "Feldweg 2"
-    description?: string,         // An optional description that can be added to a poi    
-    pos: Position,                // The position of the POI
-    isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
-    trackId: number,              // id of track the poi is on
+    typeId: number               // The id of the corresponding poi type
+    name: string                 // A name for the poi, such as "Feldweg 2"
+    description?: string         // An optional description that can be added to a poi
+    pos: Position                // The position of the POI
+    isTurningPoint: boolean      // Deprecated currently
+    trackId: number              // id of track the poi is on
 }
 ~~~
 
@@ -421,13 +440,13 @@ and HTTP-Status 201.
 
 ~~~typescript
 {
-    id: number,
-    typeId: number,               // The id of the corresponding poi type
-    name: string,                 // A name for the poi, such as "Feldweg 2"
-    description?: string,         // An optional description that can be added to a poi    
-    pos: Position,                // The position of the POI
-    isTurningPoint: boolean,      // Can the POI be used to turn a vehicle?
-    trackId: number,              // id of track the poi is on
+    id: number
+    typeId: number               // The id of the corresponding poi type
+    name: string                 // A name for the poi, such as "Feldweg 2"
+    description?: string         // An optional description that can be added to a poi
+    pos: Position                // The position of the POI
+    isTurningPoint: boolean      // Deprecated currently
+    trackId: number              // id of track the poi is on
 }
 ~~~
 
@@ -454,10 +473,10 @@ Delete a specific point of interest.
 ~~~typescript
 [
     {
-        id: number,
-        name: string,   // Name of the poi type such as "Haltepunkt"
-        icon: POITypeIcon,  // Enum corresponding to certain icons
-        description?: string // An optional additional description
+        id: number
+        name: string          // Name of the poi type such as "Haltepunkt"
+        icon: POITypeIcon     // Enum corresponding to certain icons
+        description?: string  // An optional additional description
     }
     ,...
 ]
@@ -467,12 +486,12 @@ with `POITypeIcon`
 
 ~~~typescript
 {
-    Generic = 0,
-    LevelCrossing = 1,
-    LesserLevelCrossing = 2,
-    Picnic = 3,
-    TrackEnd = 4,
-    TurningPoint = 5,
+    Generic = 0
+    LevelCrossing = 1
+    LesserLevelCrossing = 2
+    Picnic = 3
+    TrackEnd = 4
+    TurningPoint = 5
 }
 ~~~
 
@@ -484,9 +503,9 @@ with `POITypeIcon`
 
 ~~~typescript
 {
-    id: number,
-    name: string,   // Name of the poi type such as "Haltepunkt"
-    icon: POITypeIcon,   // Enum corresponding to certain icons
+    id: number
+    name: string         // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon    // Enum corresponding to certain icons
     description?: string // An optional additional description
 }
 ~~~
@@ -499,8 +518,8 @@ with `POITypeIcon`
 
 ~~~typescript
 {
-    name: string,   // Name of the poi type such as "Haltepunkt"
-    icon: POITypeIcon,   // Enum corresponding to certain icons
+    name: string         // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon    // Enum corresponding to certain icons
     description?: string // An optional additional description
 }
 ~~~
@@ -509,10 +528,10 @@ with `POITypeIcon`
 
 ~~~typescript
 {
-    id: number,
-    name: string,   // Name of the poi type such as "Haltepunkt"
-    icon: POITypeIcon,   // Enum corresponding to certain icons
-    description?: string // An optional additional description
+    id: number
+    name: string          // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon     // Enum corresponding to certain icons
+    description?: string  // An optional additional description
 }
 ~~~
 
@@ -524,10 +543,10 @@ with `POITypeIcon`
 
 ~~~typescript
 {
-    id: number,
-    name: string,
-    icon: string,
-    description?: string
+    id: number
+    name: string          // Name of the poi type such as "Haltepunkt"
+    icon: POITypeIcon     // Enum corresponding to certain icons
+    description?: string  // An optional additional description
 }
 ~~~
 
@@ -546,9 +565,9 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    start: string, //e.g. Malente
-    end: string, // e.g. Lütjenburg
-    path: FeatureCollection<Point, GeoJsonProperties>; // The track as a geojson
+    start: string                                      //e.g. Malente
+    end: string                                        // e.g. Lütjenburg
+    path: FeatureCollection<Point, GeoJsonProperties>  // The track as a geojson
 }
 ~~~
 
@@ -561,9 +580,9 @@ Upload the data with a geojson.
 ~~~typescript
 [
 {
-    id: number,
-    start: string, //e.g. Malente
-    end: string, // e.g. Lütjenburg
+    id: number 
+    start: string  //e.g. Malente
+    end: string    // e.g. Lütjenburg
 },...
 ]
 ~~~
@@ -576,11 +595,11 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    id: number, // Positive integer to uniquely identify track
-    start: string, // E.g. "Malente"
-    end: string, // E.g. "Lütjenburg"
-    path: Feature<LineString>,
-    length: number, // Total length of the track in meters
+    id: number                 // Positive integer to uniquely identify track
+    start: string              // E.g. "Malente"
+    end: string                // E.g. "Lütjenburg"
+    path: Feature<LineString>  // The geojson path of the track
+    length: number             // Total length of the track in meters
 }
 ~~~
 
@@ -592,9 +611,9 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    start: string //e.g. Malente
-    end: string // e.g. Lütjenburg
-    path: FeatureCollection<Point> // The track as geojson
+    start: string                   //e.g. Malente
+    end: string                     // e.g. Lütjenburg
+    path: FeatureCollection<Point>  // The track as geojson
 }
 ~~~
 
@@ -612,12 +631,12 @@ Upload the data with a geojson.
 [
     {
         id: number
-	pos?: Position // undefined if position is unknown.
-	percentagePosition?: number // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
-	heading?: number // between 0 and 360
+	pos?: Position               // undefined if position is unknown.
+	percentagePosition?: number  // A position mapped onto percentage 0-100 e.g. 0% Malente; 100% Lütjenburg
+	heading?: number             // between 0 and 360
         name: string
-   	track: number  // track id
-	type: number
+   	track: number                // track id
+	type: number                 // type id
 	trackerIds: string[]
     }
     ,...
@@ -635,11 +654,11 @@ Upload the data with a geojson.
     {
         id: number,
         name: string,
-        percentagePosition: number,  // A position mapped onto percentage 0-100) e.g. 0% Malente; 100% Lütjenburg
+        percentagePosition: number,  // A position mapped onto percentage 0-100 e.g. 0% Malente; 100% Lütjenburg
         typeId: number,
         description?: string,
-        pos: Position, // A gps position of the poi
-        isTurningPoint: boolean, // Can a vehicle be turned at this poi?
+        pos: Position,               // A gps position of the poi
+        isTurningPoint: boolean,     // Can a vehicle be turned at this poi?
         trackId: number
     }
     ,...
@@ -670,7 +689,7 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    username: string,
+    username: string 
     password: string
 }
 ~~~
@@ -683,7 +702,7 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    oldPassword: string,
+    oldPassword: string 
     newPassword: string
 }
 ~~~
@@ -696,7 +715,7 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    oldUsername: string,
+    oldUsername: string 
     newUsername: string
 }
 ~~~
@@ -717,9 +736,9 @@ Upload the data with a geojson.
 ~~~typescript
 [
     {
-        id: string,
-        vehicleId: number | null,  // The id of the corresponding vehicle if there is such
-        data?: unknown,   // optional additional data
+        id: string 
+        vehicleId: number | null  // The id of the corresponding vehicle if there is such
+        data?: unknown            // optional additional data
     },...
 ]
 ~~~
@@ -732,10 +751,10 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    id: string,
-    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
-    battery?: number, // Voltage of battery  
-    data?: unknown,   // optional additional data
+    id: string 
+    vehicleId: number | null   // The id of the corresponding vehicle if there is such
+    battery?: number           // Voltage of battery  
+    data?: unknown             // optional additional data
 }
 ~~~
 
@@ -748,9 +767,9 @@ Upload the data with a geojson.
 ~~~typescript
 {
     id: string,
-    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
-    battery?: number, // Voltage of battery  
-    data?: unknown,   // optional additional data
+    vehicleId: number | null   // The id of the corresponding vehicle if there is such
+    battery?: number           // Voltage of battery  
+    data?: unknown             // optional additional data
 }
 ~~~
 
@@ -758,9 +777,9 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    id: string,
-    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
-    data?: unknown,   // optional additional data
+    id: string 
+    vehicleId: number | null   // The id of the corresponding vehicle if there is such
+    data?: unknown             // optional additional data
 }
 ~~~
 
@@ -772,9 +791,9 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    id: string,
-    vehicleId: number | null,  // The id of the corresponding vehicle if there is such
-    data?: unknown,   // optional additional data
+    id: string 
+    vehicleId: number | null   // The id of the corresponding vehicle if there is such
+    data?: unknown             // optional additional data
 }
 ~~~
 
@@ -790,9 +809,9 @@ Upload the data with a geojson.
 
 ~~~typescript
 {
-    end_device_ids: EndDeviceIdsTracker,
-    received_at: string,
-    uplink_message: UplinkMessageTracker,
+    end_device_ids: EndDeviceIdsTracker 
+    received_at: string 
+    uplink_message: UplinkMessageTracker 
 }
 ~~~
 
@@ -800,7 +819,7 @@ with EndDeviceIdsTracker:
 
 ~~~typescript
 {
-    device_id: string,
+    device_id: string
 
 }
 ~~~
@@ -809,8 +828,8 @@ and UplinkMessageTracker:
 
 ~~~typescript
 {
-    f_port: number,
-    decoded_payload: DecodedPayloadTracker,
+    f_port: number
+    decoded_payload: DecodedPayloadTracker
 }
 ~~~
 
@@ -818,14 +837,14 @@ and DecodedPayloadTracker:
 
 ~~~typescript
 {
-    batV: number,
-    fixFailed: boolean,
-    headingDeg: number,
-    inTrip: boolean,
-    latitudeDeg: number,
-    longitudeDeg: number,
-    speedKmph: number,
-    type: string,
+    batV: number
+    fixFailed: boolean
+    headingDeg: number
+    inTrip: boolean
+    latitudeDeg: number
+    longitudeDeg: number
+    speedKmph: number
+    type: string
 }
 ~~~
 
