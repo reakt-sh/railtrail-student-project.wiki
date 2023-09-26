@@ -26,10 +26,18 @@ As an easy to use framework for some basic logging, we chose [winston](https://g
 
 ## Website
 
-### NextJS
+### Next.js
 
-TODO
+[Next.js](https://nextjs.org/) is a [React](https://react.dev/) Framework that includes Server Side Rendering (SSR), routing and some other features to create full-stack Web applications. 
 
-### LeafletJS
+### Tailwind CSS
 
-TODO
+[Tailwind CSS](https://tailwindcss.com/) is a collection of many CSS utility classes that are only included in the production build of the web page if they are actually used. This allows for a coherent, flexible styling directly within the markup, without having to write custom CSS classes.
+
+### Leaflet
+
+[Leaflet](https://leafletjs.com/) is a lightweight JavaScript library for displaying interactive maps. It is very easy to integrate the default [OpenStreetMap](https://www.openstreetmap.org/) style, but other map styles and map providers can be included as well. This map can then be extended with overlays like icons, or a line drawing a GeoJSON path.
+
+### SWR
+
+[SWR](https://swr.vercel.app/) is a client-side, caching fetching library for React. In this project it is mainly used to regularly update changing data, like vehicle positions, without reloading the whole page.
