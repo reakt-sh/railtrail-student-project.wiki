@@ -18,7 +18,7 @@ As an easy to use framework for some basic logging, we chose [winston](https://g
 
 ### Turf.js
 
-TODO
+[Turf.js](https://turfjs.org/) is a javascript library that includes many operations for geospatial analysis and working with GeoJSON. It allows projecting points onto lines and converting between different GeoJSON-types.
 
 ### Prisma ORM
 
