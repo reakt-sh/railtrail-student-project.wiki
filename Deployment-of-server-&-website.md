@@ -1,6 +1,6 @@
-# Local deployment
+# Deployment for Development
 
-This describes a local, lightweight deployment to work with.
+This describes a local, lightweight deployment for developing the RailTrail
 
 ## Prerequisites
 
@@ -140,4 +140,8 @@ SELECT * from "User";                                                    --- Loo
 SELECT "uid", "name", "isTurningPoint", "typeId", "trackId" from "POI";  --- Get a compact list of known POIs
 ~~~
 
-# TODO Global deployment
+# Deployment to production
+
+For the most basic deployment, simply run `docker compose up` in the `/Server` directory. However this deployment will have some flaws like missing TLS support, that are best solved with a reverse proxy.
+
+## TODO: Setting up a reverse proxy 
