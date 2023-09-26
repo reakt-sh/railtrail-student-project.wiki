@@ -116,7 +116,7 @@ On error: 401
 
 ### PUT /api/vehicles/getId
 
-**Description**: Get database uid of a vehicle for the app
+**Description**: Get database uid of a vehicle for the app. Vehicles-names are unique for a track.
 
 **Requestbody:**
 
@@ -137,7 +137,7 @@ On error: 401
 
 ### PUT /api/vehicles/app
 
-**Description:** Shares position of app with the server and requests information about close vehicles.
+**Description:** Optionally get position of app and return information about close vehicles for the particular vehicle.
 
 **Requestbody:**
 
@@ -219,7 +219,7 @@ with `VehicleApp`as
 
 **Description:**
 
-Create a vehicle. TrackId needs to be in payload.
+Create a new vehicle.
 
 **Requestbody:**
 
@@ -263,7 +263,7 @@ Delete a vehicle with a certain uid.
 
 **Description:**
 
-Used to get a list of all vehicle types that are currently registered.
+Get a list of all vehicle types that are currently registered.
 
 **Responsebody:**
 
@@ -283,7 +283,7 @@ Used to get a list of all vehicle types that are currently registered.
 
 **Description:**
 
-Used to get a specific type by its id.
+Get a specific type by its id.
 
 **Responsebody:**
 
@@ -300,7 +300,7 @@ Used to get a specific type by its id.
 
 **Description:**
 
-Create a vehicle type.
+Create a new vehicle type.
 
 **Requestbody:**
 
@@ -344,7 +344,7 @@ Update a vehicle type.
 
 **Description:**
 
-Delete a vehicle type with a certain uid. It is a soft delete under the hood
+Delete a vehicle type with a certain uid. It is a soft delete under the hood.
 
 ## Points of interest
 
@@ -390,7 +390,7 @@ Get all POIs.
 ### POST /api/poi
 
 **Description:**
-Create POI for a specific track.
+Create new POI for a specific track.
 
 **Requestbody:**
 
@@ -415,7 +415,7 @@ and HTTP-Status 201.
 
 ### PUT /api/poi/:poiId
 
-**Description:** Update a point of interest
+**Description:** Update a point of interest.
 
 **Requestbody:**
 
@@ -441,13 +441,13 @@ and HTTP-Status 201.
 ### DELETE /api/poi/:poiId
 
 **Description:**
-Delete a specific poi.
+Delete a specific point of interest.
 
 ## POIType
 
 ### GET /api/poitype
 
-**Description:** Get all poitypes
+**Description:** Get a list of all poitypes.
 
 **Responsebody:**
 
@@ -478,7 +478,7 @@ with `POITypeIcon`
 
 ### GET /api/poitype/:typeId
 
-**Description:** Get poitype by id
+**Description:** Get a poitype by id.
 
 **Responsebody:**
 
@@ -540,7 +540,7 @@ with `POITypeIcon`
 ### POST /api/track
 
 **Description:**
-Upload the data with geojson.
+Upload the data with a geojson.
 
 **Requestbody:**
 
@@ -554,7 +554,7 @@ Upload the data with geojson.
 
 ### GET /api/track
 
-**Description:** List of tracks
+**Description:** Get a list of tracks without the geojson.
 
 **Responsebody:**
 
@@ -586,7 +586,7 @@ Upload the data with geojson.
 
 ### PUT /api/track/:trackId
 
-**Description:** update track by id
+**Description:** Update a track by id.
 
 **Requestbody:**
 
@@ -600,7 +600,7 @@ Upload the data with geojson.
 
 ### DELETE /api/track/:trackId
 
-**Description:** Delete track by id.
+**Description:** Delete a track by id.
 
 ### GET /api/track/:trackId/vehicles
 
@@ -650,7 +650,7 @@ Upload the data with geojson.
 
 ### GET /api/user
 
-**Description**:  Used to display a list of all the available users.
+**Description**: Get a list of all the available users.
 
 **Responsebody:**
 
@@ -664,7 +664,7 @@ Upload the data with geojson.
 
 ### POST /api/user
 
-**Description:** Used to add a user with a fixed password that later needs to be changed. Only for logged in users.
+**Description:** Create a new user with a fixed password that later needs to be changed. Only for logged in users.
 
 **Requestbody:**
 
@@ -677,7 +677,7 @@ Upload the data with geojson.
 
 ### PUT /api/user/password
 
-**Description:** Used to change the own password. Only for logged in users. Old password needs to be correct.
+**Description:** Change the own password. Only for logged in users. Old password needs to be correct.
 
 **Requestbody:**
 
@@ -690,7 +690,7 @@ Upload the data with geojson.
 
 ### PUT /api/user/name
 
-**Description:** Used to change the own password. Only for logged in users. Old username needs to be correct.
+**Description:** Used to change the own username. Only for logged in users. Old username needs to be correct.
 
 **Requestbody:**
 
