@@ -815,7 +815,7 @@ Upload the data with a geojson.
 }
 ~~~
 
-with EndDeviceIdsTracker:
+with `EndDeviceIdsTracker`:
 
 ~~~typescript
 {
@@ -824,7 +824,7 @@ with EndDeviceIdsTracker:
 }
 ~~~
 
-and UplinkMessageTracker:
+and `UplinkMessageTracker`:
 
 ~~~typescript
 {
@@ -833,7 +833,7 @@ and UplinkMessageTracker:
 }
 ~~~
 
-and DecodedPayloadTracker:
+and `DecodedPayloadTracker`:
 
 ~~~typescript
 {
@@ -848,3 +848,30 @@ and DecodedPayloadTracker:
 }
 ~~~
 
+### POST /api/tracker/oyster/lte
+
+**Description:** Upload link for the data from the IoT-LTE-trackers.
+
+**Requestbody:**
+
+~~~typescript
+{
+    SerNo: number
+    IMEI: string
+    ICCID: string
+    ProdId: number
+    FW: string
+    Records: LteRecord[]
+}
+~~~
+
+with `LteRecord`
+
+~~~typescript
+{
+    SeqNo: number
+    Reason: number
+    DateUTC: string
+    Fields: any        // list of heterogenous objects depending on FType
+}
+~~~
