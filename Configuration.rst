@@ -1,7 +1,3 @@
-===============
- Configuration
-===============
-
 While most of the behavior of the RailTrail System is fixed and determined by the
 relevant TypeScript Code, there are some points where the behavior of certain
 components can be adjusted to the specific deployment setting.
