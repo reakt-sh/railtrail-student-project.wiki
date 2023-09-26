@@ -112,31 +112,6 @@ if login with the user data was successful
 
 On error: 401
 
-### POST /api/signup
-
-**Description:** Currently a workaround to get a token while DB is not running. This will be deleted later.
-
-**Requestbody:**
-
-~~~typescript
-{
-    username: string, 
-    password: string
-}
-~~~
-
-**Responsebody:**
-
-~~~typescript
-{
-    token: string
-}
-~~~
-
-if username is not there yet.
-
-On error: 400
-
 ## Vehicles
 
 ### PUT /api/vehicles/getId
@@ -623,11 +598,11 @@ Upload the data with geojson.
 }
 ~~~
 
-### DELETE /track/:trackId
+### DELETE /api/track/:trackId
 
 **Description:** Delete track by id.
 
-### GET /track/:trackId/vehicles
+### GET /api/track/:trackId/vehicles
 
 **Description:** Get information about all vehicles on specific track.
 
@@ -649,7 +624,7 @@ Upload the data with geojson.
 ]
 ~~~
 
-### GET /track/:trackId/pois
+### GET /api/track/:trackId/pois
 
 **Description:** Get all pois for some track.
 
