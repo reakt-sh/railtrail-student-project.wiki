@@ -144,4 +144,6 @@ SELECT "uid", "name", "isTurningPoint", "typeId", "trackId" from "POI";  --- Get
 
 For the most basic deployment, simply run `docker compose up` in the `/Server` directory. However this deployment will have some flaws like missing TLS support, that are best solved with a reverse proxy.
 
+Always remeber to change the password of the automatically created initial user.
+
 ## TODO: Setting up a reverse proxy 
