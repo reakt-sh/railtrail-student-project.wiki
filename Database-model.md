@@ -82,6 +82,7 @@ Represents the login data provided for the adminstrative website.
 
 ## POIType
 Represents the type of a POI. Multiple POIs can have the same type but each POI can have only one type.
+Deleting a POIType will result in deleting all connected POIs.
 
 **Properties**
 | property | type | description |
@@ -117,6 +118,7 @@ POI stands for 'Point of Interest' and represents a specific point of interest o
 
 ## Track
 A Track is a virtually modelled representation of  a railway between exactly two endpoints.
+Deleting a track will result in deleting all connected POIs.
 
 **Properties**
 | property | type | description |
@@ -136,6 +138,7 @@ A Track is a virtually modelled representation of  a railway between exactly two
 
 ## VehicleType
 A type further describing a vehicle. Examples would be `trolley` or `train`.
+Deleting a type will result in a soft-delete for the type and a cascading soft-delete for all vehicles of said type.
 
 **Properties**
 | property | type | description |
@@ -144,6 +147,7 @@ A type further describing a vehicle. Examples would be `trolley` or `train`.
 | name | string | unique name for the type of vehicle |
 | icon| string | unique icon name for visualization for the frontend |
 | description | Optional[string] | textual description for further information about the point of interest |
+| inactive | boolean | status of the type entry in the database (Soft-Delete). Default Value: False
 
 **Relations**
 | model | type | description |
@@ -153,12 +157,14 @@ A type further describing a vehicle. Examples would be `trolley` or `train`.
 
 ## Vehicle
 Virtually represents the vehicles on the tracks.
+Deleting a vehicle will result in a soft-delete.
 
 **Properties**
 | property | type | description |
 | --- | --- | --- |
 | uid | integer | global unique identifier  |
 | name | string | local unique identifier - the name is unique for the assigned track but can be used on another track. A running example would be the numbers sprayed on the vehicles in the physical world |
+| inactive | boolean | status of the vehicle entry in the database (Soft-Delete). Default Value: False
 
 **Relations**
 | | type | description |
@@ -188,7 +194,7 @@ We don't register app instances because these are of temporary nature.
 
 ## Log
 A log is a representation of gps data at a given point of time. These can be created by our registered trackers ,that are mounted on the vehicles, and app instances.
-To avoid register app instances as trackers and fill our database with multiple inactive trackers and additionally avoid to get direct personal data, the `trackerId` can be set to `undefined` if it is an app instance.
+To avoid register app instances as trackers and fill our database with multiple inactive trackers and additionally avoid to get direct personal data, the `trackerId` can be set to `undefined` if it is an app instance. 
 
 
 **Properties**
