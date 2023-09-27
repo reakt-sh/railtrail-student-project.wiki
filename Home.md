@@ -1,4 +1,4 @@
-This is the wiki of the RailTrail project, which is part of the [REAKT initiative](https://www.schiene-m-l.de/) aiming to support individual transport on rails. The goal of this project is to develop a fullstack system to track and monitor vehicles on a rail track. The tracking is done by trackers mounted on a vehicle and also by apps used by passengers riding the vehicle. This tracking data gets stored and processed in the backend and then displayed in the app or an administrative website.
+This is the wiki of the RailTrail project, which is part of the [REAKT initiative](https://www.schiene-m-l.de/) aiming to support individual transport on rails. The goal of this project is to develop a fullstack system to track and monitor vehicles on a rail track. The tracking is done by trackers mounted on a vehicle and also by apps used by passengers riding the vehicle. The backend then stores and processes this tracking data before the app or the administrative website displays it.
 
 *Note: The RailTrail project is part of the master program whereas the app mentioned above was implemented for a bachelor thesis. Hence this wiki only describes the app sparsely.*
 
