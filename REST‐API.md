@@ -21,6 +21,31 @@ and also
 }
 ~~~
 
+## Login
+
+### POST /api/login
+
+**Requestbody:**
+
+~~~typescript
+{
+    username: string  // The username that was entered into the login-form
+    password: string  // The password that was entered into the login-form
+}
+~~~
+
+**Responsebody:**
+
+~~~typescript
+{
+    token: string   // A jwt session token
+}
+~~~
+
+if login with the user data was successful
+
+On error: 401
+
 ## Init
 
 These routes are only used by the app.
@@ -105,31 +130,6 @@ Get track information for track that is closest to the current position.
 	pointsOfInterest: PointOfInterest[]        // A list of points of interest on the given track
 }
 ~~~
-
-## Login
-
-### POST /api/login
-
-**Requestbody:**
-
-~~~typescript
-{
-    username: string  // The username that was entered into the login-form
-    password: string  // The password that was entered into the login-form
-}
-~~~
-
-**Responsebody:**
-
-~~~typescript
-{
-    token: string   // A jwt session token
-}
-~~~
-
-if login with the user data was successful
-
-On error: 401
 
 ## Vehicles
 
