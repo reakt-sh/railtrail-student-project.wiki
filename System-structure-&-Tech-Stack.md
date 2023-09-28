@@ -2,7 +2,7 @@
 ![Structure](https://github.com/kieler/RailTrail/assets/24765090/6c57b019-ca05-4cbf-8c9e-0ecea0b37bbc)
 
 The system consists of the following:
-* **Data Retrieval**: GPS data gets collected by multiple sources. On the one hand the system provides endpoints and management based functions for permanent **physical tracker** that can be mounted on the vehicles itself. During development two types of Oyster 3 GPS tracker were tested and evaluated: LoRaWAN & LTE.
+* **Data Retrieval**: GPS data gets collected by multiple sources. On the one hand the system provides endpoints and management based functions for permanent **physical trackers** that can be mounted on the vehicles itself. During development two types of Oyster 3 GPS trackers were tested and evaluated: LoRaWAN & LTE.
 On the other hand GPS data can be collected from **app instances**. These data sets will be handled anonymously and will only be sent if the mobile device is in a specific range of a track.
 For development purposes these GPS data can also be simulated via the **vehicle simulator**.
 
@@ -10,7 +10,7 @@ For development purposes these GPS data can also be simulated via the **vehicle 
 
 * **Frontend**: Data gets delivered to the enduser via an administrative website for track owners and via an app for vehicle drivers.
 Both instances retrieve data to visualize tracks, vehicles and system based statistics. The **app** is hereby only concerned about the current position of the own and other nearby vehicles as well as track specific data to warn the user.
-The administrative website on the other side retrieves all the data so that track owners can manage their tracks, vehicles, trackers and other track related data.
+The administrative website on the other hand retrieves all the data so that track owners can manage their tracks, vehicles, trackers and other track related data.
 
 ***
 
@@ -18,7 +18,7 @@ The administrative website on the other side retrieves all the data so that trac
 During development the following technologies were used
 
 ## Hardware
-* [Oyster 3 GPS Tracker](https://www.digitalmatter.com/devices/oyster3/) were used and evaluated during development in two distinguished variants: LoRaWAN & LTE. They are battery-powered GPS tracker by Digital Matter.
+* [Oyster 3 GPS Tracker](https://www.digitalmatter.com/devices/oyster3/) were used and evaluated during development in two distinguished variants: LoRaWAN & LTE. They are battery-powered GPS trackers by Digital Matter.
 * [Python 3.11](https://www.python.org/downloads/release/python-3110/) is an interpreted, object-oriented, high-level programming language with dynamic semantics and was used to implement the vehicle simulator.
    
 ## Backend
