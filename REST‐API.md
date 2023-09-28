@@ -133,7 +133,7 @@ Get track information for track that is closest to the current position.
 
 ## Vehicles
 
-### PUT /api/vehicles/getId
+### PUT /api/vehicles/app/getId
 
 **Description**: Get database uid of a vehicle for the app. Vehicles-names are unique for a track.
 
