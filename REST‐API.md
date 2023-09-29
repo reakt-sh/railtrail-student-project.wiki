@@ -1,6 +1,6 @@
 # Introduction
 
-The syntax for the Requestbody and Responsebody will be a mixture of Typescript and JSON. That means a valid example for 
+The syntax for the request body and response body will be a mixture of Typescript and JSON. That means a valid example for 
 
 ~~~typescript
 {
@@ -34,7 +34,7 @@ and also
 }
 ~~~
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -55,7 +55,7 @@ These routes are only used by the app.
 **Description:**
 Get information about the current track such as the tracks id, the tracks name, the GeoJSON path, the length and the POI's.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -76,7 +76,7 @@ with `PointOfInterest`
 	typeId: number             // Maps as Generic = 0,	LevelCrossing = 1, LesserLevelCrossing = 2, Picnic = 3, TrackEnd = 4, TurningPoint = 5
 	name: string               // Name of the POI such as 'Haltepunkt Friederikental'
 	description?: string       // Optional description of the poi
-	pos: Position              // A gps position of the poi
+	pos: Position              // A GPS position of the poi
 	isTurningPoint: boolean    // Can a vehicle be turned at this poi?
 	trackId: number            // Id of the track the poi is on
 }
@@ -86,8 +86,8 @@ and `Position`
 
 ~~~typescript
 {
-	lat: number  // Latitude of the gps position
-	lng: number  // Longitude of the gps position
+	lat: number  // Latitude of the GPS position
+	lng: number  // Longitude of the GPS position
 }
 ~~~
 
@@ -96,7 +96,7 @@ and `Position`
 **Description:**
 Get some basic information (id, start, end) about all tracks within the system.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -112,14 +112,14 @@ Get some basic information (id, start, end) about all tracks within the system.
 **Description:**
 Get track information for track that is closest to the current position.
 
-**Requestbody:**
+**Request body:**
 ~~~typescript
 {
 	pos: Position
 }
 ~~~
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -137,7 +137,7 @@ Get track information for track that is closest to the current position.
 
 **Description**: Get database uid of a vehicle for the app. Vehicles-names are unique for a track.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -146,7 +146,7 @@ Get track information for track that is closest to the current position.
 }
 ~~~
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -158,7 +158,7 @@ Get track information for track that is closest to the current position.
 
 **Description:** Optionally get position of app and return information about close vehicles for the particular vehicle.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -203,7 +203,7 @@ with `VehicleApp`as
 
 **Description:** Get information of all vehicles.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -222,7 +222,7 @@ with `VehicleApp`as
 
 **Description:** Get information for vehicle with specific id.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -240,7 +240,7 @@ with `VehicleApp`as
 
 Create a new vehicle.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -251,7 +251,7 @@ Create a new vehicle.
 }
 ~~~
 
-**Responsebody:**
+**Response body:**
 
 Contains only the unique id of the newly created vehicle.
 
@@ -259,7 +259,7 @@ Contains only the unique id of the newly created vehicle.
 
 **Description:** Update vehicle by id.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -284,7 +284,7 @@ Delete a vehicle with a certain uid.
 
 Get a list of all vehicle types that are currently registered.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -304,7 +304,7 @@ Get a list of all vehicle types that are currently registered.
 
 Get a specific type by its id.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -321,7 +321,7 @@ Get a specific type by its id.
 
 Create a new vehicle type.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -331,7 +331,7 @@ Create a new vehicle type.
 }
 ~~~
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -348,7 +348,7 @@ Create a new vehicle type.
 
 Update a vehicle type.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -372,7 +372,7 @@ Delete a vehicle type with a certain uid. It is a soft delete under the hood.
 **Description:**
 Get all POIs.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -392,7 +392,7 @@ Get all POIs.
 
 **Description:** Get one POI by its id.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -411,7 +411,7 @@ Get all POIs.
 **Description:**
 Create new POI for a specific track.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -436,7 +436,7 @@ and HTTP-Status 201.
 
 **Description:** Update a point of interest.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -468,7 +468,7 @@ Delete a specific point of interest.
 
 **Description:** Get a list of all poitypes.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -499,7 +499,7 @@ with `POITypeIcon`
 
 **Description:** Get a poitype by id.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -514,7 +514,7 @@ with `POITypeIcon`
 
 **Description:** Create new poitype.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -524,7 +524,7 @@ with `POITypeIcon`
 }
 ~~~
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -539,7 +539,7 @@ with `POITypeIcon`
 
 **Description:** Update poitype.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -561,7 +561,7 @@ with `POITypeIcon`
 **Description:**
 Upload the data with a geojson.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -575,7 +575,7 @@ Upload the data with a geojson.
 
 **Description:** Get a list of tracks without the geojson.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -591,7 +591,7 @@ Upload the data with a geojson.
 
 **Description:** Get specific track information for some track.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -607,7 +607,7 @@ Upload the data with a geojson.
 
 **Description:** Update a track by id.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -625,7 +625,7 @@ Upload the data with a geojson.
 
 **Description:** Get information about all vehicles on specific track.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -647,7 +647,7 @@ Upload the data with a geojson.
 
 **Description:** Get all pois for some track.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -671,7 +671,7 @@ Upload the data with a geojson.
 
 **Description**: Get a list of all the available users.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -685,7 +685,7 @@ Upload the data with a geojson.
 
 **Description:** Create a new user with a fixed password that later needs to be changed. Only for logged in users.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -698,7 +698,7 @@ Upload the data with a geojson.
 
 **Description:** Change the own password. Only for logged in users. Old password needs to be correct.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -711,7 +711,7 @@ Upload the data with a geojson.
 
 **Description:** Used to change the own username. Only for logged in users. Old username needs to be correct.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -731,7 +731,7 @@ Upload the data with a geojson.
 
 **Description:** Get information of all trackers.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 [
@@ -747,7 +747,7 @@ Upload the data with a geojson.
 
 **Description:** Get a specific tracker's information.
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -773,7 +773,7 @@ Upload the data with a geojson.
 }
 ~~~
 
-**Responsebody:**
+**Response body:**
 
 ~~~typescript
 {
@@ -787,7 +787,7 @@ Upload the data with a geojson.
 
 **Description:** Update a specific tracker.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -805,7 +805,7 @@ Upload the data with a geojson.
 
 **Description:** Upload link for the data from the LoRaWAN trackers.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
@@ -852,7 +852,7 @@ and `DecodedPayloadTracker`:
 
 **Description:** Upload link for the data from the IoT-LTE-trackers.
 
-**Requestbody:**
+**Request body:**
 
 ~~~typescript
 {
