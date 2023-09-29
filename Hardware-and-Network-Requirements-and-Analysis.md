@@ -30,7 +30,7 @@ LoRaWAN uses different spreading factors which range from SF7 to SF12 and each m
 Our Digital Matter Oyster 3 LoRaWAN devices will choose the spreading factor between 7 and 12 while standing still using adaptive data rate (ADR). While in motion (in-trip) the Oyster 3 LoRaWAN will deactivate ADR and only use spreading factors of 10-12 which can be configured to a different range. Alower spreading factor can only be used if the signal strength and signal to noise ratio is good enough (e.g. if a gateway is nearby). But without a really good signal, the spreading factor in-trip should not be configured to use better spreading factors, otherwise transmissions will fail.
 
 This table shows the air-time per message for different spreading factors and calculates the messages per day for the official limit and the Things Network policy:
-![LoraWAN-Airtime](TODO: upload LoRaWAN-Airtime.png)
+![LoraWAN-Airtime](https://github.com/kieler/RailTrail/assets/36884353/f9972de4-479a-4709-a970-57ecae03b531)
 
 ### Position every 100m
 
