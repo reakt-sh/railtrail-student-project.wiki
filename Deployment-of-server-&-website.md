@@ -142,8 +142,30 @@ SELECT "uid", "name", "isTurningPoint", "typeId", "trackId" from "POI";  --- Get
 
 # Deployment to production
 
-For the most basic deployment, simply run `docker compose up` in the `/Server` directory. However this deployment will have some flaws like missing TLS support, that are best solved with a reverse proxy.
+## Prerequisites
+- docker
+- docker-compose
 
-Always remeber to change the password of the automatically created initial user.
+## Deploy without reverse proxy
 
-## TODO: Setting up a reverse proxy 
+For the most basic deployment, simply run `docker compose up -d` in the `/Server` directory or copy the docker-compose.yml and .env file to your server and run it from there. You don't have to clone the whole repo and build the images, since we publish images to the GitHub container registry.  
+When the pull-request to main is finally merged, there will be a docker image with tag `main`, so you can change the tag `development` to `main` in the docker-compose.yml for railtrail-backend and railtrail-website.  
+In the .env file you can change the database name, user and password and the initial application user and password.
+The other environment variables that configure our applications can be changed in the docker-compose.yml if needed.
+A list of the configurable environment variables can be found in this wiki under `Configuration`.
+Beware that this deployment will have some flaws like missing TLS support, that are best solved with a reverse proxy that does TLS termination and routing.  
+
+## Deploy with reverse proxy
+The configuration of the reverse proxy depends on the choice of reverse proxy (e.g. Nginx, Apache, Traefik, Caddy, HAProxy, etc.).
+For the reverse proxy configuration you need to match the domain/subdomain and route all requests that begin with `/api/` to the railtrail-backend service. All other requests should be routed to the `railtrail-website` service.  
+The website makes requests to the backend locally from the docker container but the app makes requests through the internet. That's why both services must be exposed through the reverse proxy.
+In the docker-compose.yml you can change the `ports` section to an `expose` section with just the docker internal port to not open ports on the host machine (only the reverse proxy needs to). Then configure your reverse proxy to target the docker containers dns name with the correct port.  
+
+Note that the website is configured with the `BACKEND_URI` environment variable which must contain the full domain name and protocol where the backend is reachable without the path. The domain must be reachable from the railtrail-website docker container, so you could use the docker-dns to route the traffic or you could feed it through the reverse proxy.  
+So either `https://your-railtrail-domain.de` to go through the reverse proxy again or `http://railtrail-backend:8080` to forward just via docker and http (the latter should be a little more performant).
+
+## Important note
+Always remember to change the password of the automatically created initial user in the .env file.
+
+## Connecting the app
+Make sure to change the backend URL in the app and recompile and distribute it. Only then it will communicate with the correct deployment of the backend.
