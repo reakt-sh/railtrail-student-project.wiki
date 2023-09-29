@@ -12,15 +12,15 @@ for any other service.
 # Prisma
 We use Prisma to design our models and update our system accordingly, therefore we would like to give a quick introduction to prisma to understand which files influence our system, which are automatically generated and which would need changing during development.
 
-> :warning: **Disclaimer**: This following section is **not** a tutorial on how to use prisma! It is a very simplified description how we are using Prisma in the Railtrail Project and which benefits we are gathering from it.<br>
+> :warning: **Disclaimer**: This following section is **not** a tutorial on how to use prisma! It is a very simplified description of how we are using Prisma in the Railtrail Project and which benefits we are gathering from it.<br>
 For specific information regarding Prisma please refer to the [original Prisma documentation!](https://www.prisma.io/docs)
 
 ## Prisma Schema
-Prisma is an object-relational mapping (ORM) tool which not only allows database access via typescript models but also automatically generates and updates typescript code for said models beside updating the connected database's schema depending on the models.
+Prisma is an object-relational mapping (ORM) tool that not only allows database access via typescript models but also automatically generates and updates typescript code for said models besides updating the connected database's schema depending on the models.
 
 The foundation for prisma is one file: `prisma/schema.prisma` . This file describes the following
 * which client should be used to generate code
-* where our databse is located
+* where our database is located
 * which data should be generated and maintained, aka our models
 
 ## Usage
@@ -43,7 +43,7 @@ Via the command `prisma db push` Prisma can update the database schema in our co
 
 ### Seeding
 Via the command `ts-node prisma/seed.ts` a script will be executed which initializes the database for our system.
-The script checks if any user , types for point of interest and types for vehicles are present. If no data is present, data will be inserted into the database accordingly to ensure a functional environment for example the adminstrative website.
+The script checks if any user, types for point of interest and types for vehicles are present. If no data is present, data will be inserted into the database accordingly to ensure a functional environment for example the administrative website.
 
 
 All three commands will be executed at start of the service.
@@ -51,7 +51,7 @@ All three commands will be executed at start of the service.
 <hr>
 
 # Models
-The database service is implemented with modularity in mind. Therefore each similar model is sharing one controller that handles access via prisma for these models. These controller can be found in `Server/src/services/db`.
+The database service is implemented with modularity in mind. Therefore each similar model is sharing one controller that handles access via prisma for these models. These controllers can be found in `Server/src/services/db`.
 The following models are currently available:
 
 | Model | Description | Managed by |
@@ -62,13 +62,13 @@ The following models are currently available:
 | [Track](#track) | representation of driveable track | TrackController |
 | [VehicleType](#vehicleType) | the type of a vehicle (e.g. 'Trolley', 'Train') | VehicleController |
 | [Vehicle](#vehicle) | representation of a vehicle | VehicleController |
-| [Tracker](#tracker) | gps tracker that are mounted on the vehicle | TrackerController |
-| [Log](#log) | gps data received from a tracker and/or app to a given point of time | LogController |
+| [Tracker](#tracker) | GPS tracker that are mounted on the vehicle | TrackerController |
+| [Log](#log) | GPS data received from a tracker and/or app to a given point of time | LogController |
 
-Each `save(...)` and `update(...)` method of a controller is using an interface of prisma so that updating these methods is not necessary!   
+Each `save(...)` and `update(...)` method of a controller uses an interface of prisma so updating these methods is not necessary!   
 
 ## User
-Represents the login data provided for the adminstrative website.
+Represents the login data provided for the administrative website.
 
 **Properties**
 | property | type | description |
@@ -88,7 +88,7 @@ Deleting a POIType will result in deleting all connected POIs.
 | property | type | description |
 | --- | --- | --- |
 | uid | integer | global unique identifier  |
-| name| string | unique name for the type. Example would be: Lesser Level Crossing, Picnic Place |
+| name| string | unique name for the type. Examples would be: Lesser Level Crossing, Picnic Place |
 | icon| string | unique icon name for visualization for the frontend |
 | description | Optional[string] | textual description to further describe the POIType |
 
@@ -117,7 +117,7 @@ POI stands for 'Point of Interest' and represents a specific point of interest o
 | track | n:1 | Each POI is on exactly one track but multiple POIs can share the same track |
 
 ## Track
-A Track is a virtually modelled representation of  a railway between exactly two endpoints.
+A Track is a virtually modeled representation of a railway between exactly two endpoints.
 Deleting a track will result in deleting all connected POIs.
 
 **Properties**
@@ -189,12 +189,12 @@ We don't register app instances because these are of temporary nature.
 | | type | description |
 | --- | --- | --- |
 | vehicle | n:1 | Multiple trackers can be mounted on one vehicle |
-| logs | 1:n | One tracker can create multiple logs in it's lifecycle |
+| logs | 1:n | One tracker can create multiple logs in its lifecycle |
 
 
 ## Log
-A log is a representation of gps data at a given point of time. These can be created by our registered trackers ,that are mounted on the vehicles, and app instances.
-To avoid register app instances as trackers and fill our database with multiple inactive trackers and additionally avoid to get direct personal data, the `trackerId` can be set to `undefined` if it is an app instance. 
+A log is a representation of GPS data at a given point in time. These can be created by our registered trackers, that are mounted on the vehicles, and app instances.
+To avoid registering app instances as trackers filling our database with multiple inactive trackers and additionally avoid getting direct personal data, the `trackerId` can be set to `undefined` if it is an app instance. 
 
 
 **Properties**
@@ -202,11 +202,11 @@ To avoid register app instances as trackers and fill our database with multiple 
 | --- | --- | --- |
 | uid | integer | global unique identifier |
 | timestamp | Date | time when the log was issued |
-| position | JSON | gps data where the tracker / app instance was at that moment |
-| heading | float | degree in which the tracker / app instance was heading towards |
-| speed | float | speed at that moment of the tracker / app instance |
+| position | JSON | GPS data where the tracker/app instance was at that moment |
+| heading | float | degree in which the tracker/app instance was heading towards |
+| speed | float | speed at that moment of the tracker/app instance |
 | battery | Optional[float] | battery status for trackers. Can be set to `undefined` for app instances |
-| data | Optionnal[JSON] | additional json field for additional data from the trackes. Can be used in other projects |
+| data | Optionnal[JSON] | additional JSON field for additional data from the trackers. Can be used in other projects |
 
 **Relations**
 | | type | description |
