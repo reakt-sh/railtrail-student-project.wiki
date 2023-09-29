@@ -2,13 +2,13 @@
 ![Structure](https://github.com/kieler/RailTrail/assets/24765090/6c57b019-ca05-4cbf-8c9e-0ecea0b37bbc)
 
 The system consists of the following:
-* **Data Retrieval**: GPS data gets collected by multiple sources. On the one hand the system provides endpoints and management based functions for permanent **physical trackers** that can be mounted on the vehicles itself. During development two types of Oyster 3 GPS trackers were tested and evaluated: LoRaWAN & LTE.
+* **Data Retrieval**: GPS data is collected by multiple sources. On the one hand the system provides endpoints and management based functions for permanent **physical trackers** that can be mounted on the vehicles itself. During development two types of Oyster 3 GPS trackers were tested and evaluated: LoRaWAN & LTE.
 On the other hand GPS data can be collected from **app instances**. These data sets will be handled anonymously and will only be sent if the mobile device is in a specific range of a track.
 For development purposes these GPS data can also be simulated via the **vehicle simulator**.
 
-* **Backend**: The server is used to collect, store, compute and deliver data in the system. Retrieved data gets stored in the database, used for calculations and then served via the API. For that the database access is defined as a standalone service in `Server/src/service/database.service.ts`. Every other service in the same folder is used for calculation of data and every service can be accessed via the API which is definded in `Server/src/routes/`. For more information to these specific components, please refer to the wiki-pages for each topic.
+* **Backend**: The server is used to collect, store, compute and deliver data in the system. Retrieved data gets stored in the database, used for calculations and then served via the API. For that the database access is defined as a standalone service in `Server/src/service/database.service.ts`. Every other service in the same folder is used for calculation of data and every service can be accessed via the API which is defined in `Server/src/routes/`. For more information to these specific components, please refer to the wiki-pages for each topic.
 
-* **Frontend**: Data gets delivered to the enduser via an administrative website for track owners and via an app for vehicle drivers.
+* **Frontend**: Data gets delivered to the end user via an administrative website for track owners and via an app for vehicle drivers.
 Both instances retrieve data to visualize tracks, vehicles and system based statistics. The **app** is hereby only concerned about the current position of the own and other nearby vehicles as well as track specific data to warn the user.
 The administrative website on the other hand retrieves all the data so that track owners can manage their tracks, vehicles, trackers and other track related data.
 
@@ -40,5 +40,5 @@ During development the following technologies were used
 * [SWR](https://swr.vercel.app/) is a client-side, caching fetching library for React. In this project it is mainly used to regularly update changing data, like vehicle positions, without reloading the whole page.
 
 ### App
-* [React Native](https://reactnative.dev/) is a JavaScript library for building user interfaces for android and iOS projects.
+* [React Native](https://reactnative.dev/) is a JavaScript library for building user interfaces for Android and iOS projects.
 * [Expo](https://expo.dev/) is a framework which expands react native with a few tools and services.
