@@ -100,11 +100,11 @@ Navigate to `http://localhost:3000/management/add_track`, enter the name of both
 
 ### add a vehicle that tracks the vehicle simulator
 
-Navigate to `http://localhost:3000/management/vehicles`. There leave the selection on "[Neues Fahrzeughinzufügen]", and enter a name for the vehicle. Select the track, vehicle type, and tracker you have prevoiusly added.
+Navigate to `http://localhost:3000/management/vehicles`. There leave the selection on "[Neues Fahrzeughinzufügen]", and enter a name for the vehicle. Select the track, vehicle type, and tracker you have previously added.
 
 ### (optional) add some poi types and POIs
 
-To add some point of interests or types of points of interest, navigate to `http://localhost:3000/management/poi` or `http://localhost:3000/management/poiTypes`, respectively.
+To add some points of interest or types of points of interest, navigate to `http://localhost:3000/management/poi` or `http://localhost:3000/management/poiTypes`, respectively.
 
 ### Verify your success
 
