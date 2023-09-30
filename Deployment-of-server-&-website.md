@@ -80,19 +80,12 @@ python src/main.py
 
 All these assume that the backend and the frontend are running using their default ports.
 
-### create a user
+The `Server/prisma/seed.ts`-script will add the first part of the database initialization. It will create an initial user if the associated environment variables are set and will add some vehicle-types and POI-types. 
 
-Navigate to `http://localhost:3000/signup`, and enter a new username and password. You will be logged in as said user, if the url changes to `http://localhost:3000/signup?success=true`.
-
-If you already have created a user, navigate to `http://localhost:3000/login`, and enter the users credentials.
 
 ### add a tracker
 
 Add the tracker that is simulated by the vehicle simulator. Navigate to `http://localhost:3000/management/trackers`, and enter the tracker name `vehicle-simulator`. As there is no vehicle yet, leave that field empty. Click on "Hinzufügen" to add the tracker.
-
-### add a vehicle type.
-
-There needs to be at least one vehicle type. Navigate to `http://localhost:3000/management/vehicleTypes`, leave the selection on "[Neue Fahrzeugart hinzufügen]", and enter a unique name and value for the icon. That value currently does nothing. Click on "Hinzufügen" to add the vehicle type.
 
 ### add a track
 
@@ -100,7 +93,7 @@ Navigate to `http://localhost:3000/management/add_track`, enter the name of both
 
 ### add a vehicle that tracks the vehicle simulator
 
-Navigate to `http://localhost:3000/management/vehicles`. There leave the selection on "[Neues Fahrzeughinzufügen]", and enter a name for the vehicle. Select the track, vehicle type, and tracker you have previously added.
+Navigate to `http://localhost:3000/management/vehicles`. There leave the selection on "[Neues Fahrzeug hinzufügen]", and enter a name for the vehicle. Select the track, vehicle type, and tracker you have previously added.
 
 ### (optional) add some poi types and POIs
 
