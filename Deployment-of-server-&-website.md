@@ -82,19 +82,19 @@ All these assume that the backend and the frontend are running using their defau
 
 The `Server/prisma/seed.ts`-script will add the first part of the database initialization. It will create an initial user if the associated environment variables are set and will add some vehicle-types and POI-types if there are none set yet. 
 
-### add a track
+### Add a track
 
 Navigate to `http://localhost:3000/management/add_track`, enter the name of both start and end of the track, then select the file containing the GeoJSON `FeatureCollection<Point>`, serialized as JSON. Click on "Absenden" to add the track.
 
-### add a tracker
+### Add a tracker
 
 Add the tracker that is simulated by the vehicle simulator. Navigate to `http://localhost:3000/management/trackers`, and enter the tracker name `vehicle-simulator`. As there is no vehicle yet, leave that field empty. Click on "Hinzufügen" to add the tracker.
 
-### add a vehicle that tracks the vehicle simulator
+### Add a vehicle that tracks the vehicle simulator
 
-Navigate to `http://localhost:3000/management/vehicles`. There leave the selection on "[Neues Fahrzeug hinzufügen]", and enter a name for the vehicle. Select the track, vehicle type, and tracker you have previously added.
+Navigate to `http://localhost:3000/management/vehicles`. Leave the selection on "[Neues Fahrzeug hinzufügen]", and enter a name for the vehicle. Select the track, vehicle type, and tracker you have previously added.
 
-### (optional) add POIs
+### (Optional) Add POIs
 
 To add some points of interest, navigate to `http://localhost:3000/management/poi`.
 
