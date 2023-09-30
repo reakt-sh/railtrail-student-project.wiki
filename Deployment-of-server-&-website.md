@@ -96,7 +96,7 @@ Navigate to `http://localhost:3000/management/vehicles`. Leave the selection on 
 
 ### (Optional) Add POIs
 
-To add some points of interest, navigate to `http://localhost:3000/management/poi`.
+To add some points of interest, navigate to `http://localhost:3000/management/poi`. Another option is to use the restore script. This can be found in `poi-backup-and-restore` and the `poi-backup-and-restore/README.md` gives further explanation. This script requires a backup from an instance of RailTrail.
 
 ### Verify your success
 
